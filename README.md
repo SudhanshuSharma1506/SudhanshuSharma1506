@@ -8,7 +8,9 @@
 
 <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=24&pause=1000&center=true&vCenter=true&width=700&lines=Java+Developer;Cybersecurity+Learner;DSA+in+Java;Backend+Development+Enthusiast;Always+Learning+New+Things" />
 
-</div>
+<p align="center">
+  <img src="assets/spiderman-spiderverse.svg" alt="Sudhanshu Sharma Spider-Verse Animated Banner" width="100%">
+</p>
 
 ---
 
@@ -90,7 +92,9 @@ class Sudhanshu {
 
 [![GitHub](https://img.shields.io/badge/GitHub-black?style=for-the-badge&logo=github)](https://github.com/SudhanshuSharma1506)
 
----
+<p align="center">
+  <img src="assets/spiderweb-divider.svg" alt="Spider-Web Animated Divider" width="100%">
+</p>
 
 <div align="center">
 

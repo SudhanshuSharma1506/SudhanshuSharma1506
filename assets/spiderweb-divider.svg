@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 32" width="900" height="32" role="img" aria-label="Spider-Web Animated Divider">
+  <defs>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050611" stop-opacity="0" />
+      <stop offset="15%" stop-color="#00f0ff" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#ff1e56" stop-opacity="0.85" />
+      <stop offset="85%" stop-color="#00f0ff" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#050611" stop-opacity="0" />
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes zipSpider {
+      0%   { transform: translateX(70px); }
+      50%  { transform: translateX(830px); }
+      100% { transform: translateX(70px); }
+    }
+    @keyframes pulseNode {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50%      { opacity: 1; transform: scale(1.15); }
+    }
+    .spider-zip {
+      animation: zipSpider 7s ease-in-out infinite;
+    }
+    .center-node {
+      transform-origin: 450px 16px;
+      animation: pulseNode 2.5s ease-in-out infinite;
+    }
+  </style>
+
+  <!-- Main Web Strand -->
+  <line x1="20" y1="16" x2="880" y2="16" stroke="url(#lineGrad)" stroke-width="1.4" />
+  <path d="M 120,16 Q 285,26 450,16 Q 615,6 780,16" fill="none" stroke="#00f0ff" stroke-opacity="0.22" stroke-width="0.9" stroke-dasharray="4 6" />
+
+  <!-- Center Emblem Anchor -->
+  <g class="center-node" filter="url(#glow)">
+    <polygon points="450,8 458,16 450,24 442,16" fill="#0b0f24" stroke="#ff1e56" stroke-width="1.3" />
+    <circle cx="450" cy="16" r="2.2" fill="#00f0ff" />
+  </g>
+
+  <!-- Zipping Cyber-Spider -->
+  <g class="spider-zip" filter="url(#glow)">
+    <ellipse cx="0" cy="16" rx="5.5" ry="3.5" fill="#ff1e56" />
+    <circle cx="6.5" cy="16" r="2.3" fill="#00f0ff" />
+    <path d="M-2,13 L-7,8 M0,12.5 L0,7 M2,13 L7,8 M-2,19 L-7,24 M0,19.5 L0,25 M2,19 L7,24" stroke="#f8fafc" stroke-width="1.2" stroke-linecap="round" />
+  </g>
+</svg>
