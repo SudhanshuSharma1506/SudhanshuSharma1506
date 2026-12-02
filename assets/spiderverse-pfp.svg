@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Sudhanshu Sharma Spider-Verse Profile Picture">
+  <defs>
+    <radialGradient id="bgRad" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#190a2a" />
+      <stop offset="55%" stop-color="#0b0b1d" />
+      <stop offset="100%" stop-color="#04050d" />
+    </radialGradient>
+
+    <radialGradient id="haloGrad" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#ff1e56" stop-opacity="0.38" />
+      <stop offset="55%" stop-color="#7b2cbf" stop-opacity="0.22" />
+      <stop offset="82%" stop-color="#00f0ff" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#050611" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="maskRed" x1="20%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ff3352" />
+      <stop offset="52%" stop-color="#d90429" />
+      <stop offset="100%" stop-color="#6e0014" />
+    </linearGradient>
+
+    <linearGradient id="hoodDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b2646" />
+      <stop offset="55%" stop-color="#0c1224" />
+      <stop offset="100%" stop-color="#04060e" />
+    </linearGradient>
+
+    <linearGradient id="suitAccent" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff2442" />
+      <stop offset="100%" stop-color="#8a031b" />
+    </linearGradient>
+
+    <pattern id="halftone" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.3" fill="#ff1e56" fill-opacity="0.12" />
+      <circle cx="12" cy="12" r="1.1" fill="#00f0ff" fill-opacity="0.1" />
+    </pattern>
+
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base Background -->
+  <rect width="512" height="512" fill="url(#bgRad)" />
+  <rect width="512" height="512" fill="url(#halftone)" />
+
+  <!-- Subtle Radial Web Behind Character -->
+  <g stroke="#e2e8f0" stroke-opacity="0.09" stroke-width="1.2" fill="none">
+    <line x1="256" y1="240" x2="256" y2="0" />
+    <line x1="256" y1="240" x2="430" y2="40" />
+    <line x1="256" y1="240" x2="512" y2="210" />
+    <line x1="256" y1="240" x2="82" y2="40" />
+    <line x1="256" y1="240" x2="0" y2="210" />
+    <circle cx="256" cy="240" r="115" stroke-dasharray="10 8" />
+    <circle cx="256" cy="240" r="165" stroke-dasharray="6 10" />
+  </g>
+
+  <!-- Portal Halo -->
+  <circle cx="256" cy="246" r="215" fill="url(#haloGrad)" />
+  <circle cx="256" cy="256" r="228" fill="none" stroke="#00f0ff" stroke-width="2.5" stroke-opacity="0.55" stroke-dasharray="90 24 28 20" filter="url(#glow)" />
+  <circle cx="256" cy="256" r="214" fill="none" stroke="#ff1e56" stroke-width="2.5" stroke-opacity="0.65" stroke-dasharray="70 28 18 24" filter="url(#glow)" />
+
+  <!-- Subtle Distant Skyline Silhouette -->
+  <g fill="#060813" opacity="0.85">
+    <rect x="20" y="340" width="46" height="172" />
+    <rect x="74" y="305" width="42" height="207" />
+    <rect x="394" y="312" width="46" height="200" />
+    <rect x="446" y="346" width="48" height="166" />
+  </g>
+
+  <!-- Shoulders / Tactical Jacket Bust -->
+  <g>
+    <!-- Cyan / Pink Rim Glow behind Shoulders -->
+    <path d="M 92,512 C 102,412 146,356 212,338 L 300,338 C 366,356 410,412 420,512 Z" fill="#00f0ff" opacity="0.22" transform="translate(-3, 0)" />
+    <path d="M 92,512 C 102,412 146,356 212,338 L 300,338 C 366,356 410,412 420,512 Z" fill="#ff1e56" opacity="0.22" transform="translate(3, 0)" />
+
+    <!-- Main Shoulders & Jacket -->
+    <path d="M 94,512 C 104,412 148,356 214,338 L 298,338 C 364,356 408,412 418,512 Z" fill="url(#hoodDark)" stroke="#050711" stroke-width="2" />
+
+    <!-- Red Shoulder & Chest Suit V-Panel -->
+    <path d="M 184,344 L 256,368 L 328,344 L 304,442 L 256,512 L 208,442 Z" fill="url(#suitAccent)" opacity="0.92" />
+    <path d="M 148,378 C 166,358 190,346 214,340 L 200,382 C 176,388 158,396 142,412 Z" fill="url(#suitAccent)" opacity="0.85" />
+    <path d="M 364,378 C 346,358 322,346 298,340 L 312,382 C 336,388 354,396 370,412 Z" fill="url(#suitAccent)" opacity="0.85" />
+
+    <!-- Jacket Collar Fold -->
+    <path d="M 192,332 L 222,366 L 256,356 L 290,366 L 320,332 L 296,320 L 216,320 Z" fill="#0d1328" stroke="#00f0ff" stroke-opacity="0.45" stroke-width="1.5" />
+
+    <!-- Neck -->
+    <path d="M 226,296 L 286,296 L 282,348 L 256,360 L 230,348 Z" fill="#8f021b" />
+
+    <!-- Chest Spider Emblem -->
+    <g transform="translate(256, 424)" fill="#050711">
+      <ellipse cx="0" cy="4" rx="7" ry="12" />
+      <circle cx="0" cy="-12" r="5" />
+      <path d="M-5,-6 L-20,-24 L-26,-14 M5,-6 L20,-24 L26,-14 M-7,0 L-26,-10 L-32,4 M7,0 L26,-10 L32,4 M-7,6 L-24,18 L-28,34 M7,6 L24,18 L28,34 M-5,12 L-16,28 L-18,44 M5,12 L16,28 L18,44" stroke="#050711" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  <!-- Spider-Man Head / Mask -->
+  <g transform="translate(256, 224)">
+    <!-- Chromatic Rim Lights -->
+    <path d="M 0,-96 C 52,-96 80,-52 76,6 C 72,56 36,90 0,94 C -36,90 -72,56 -76,6 C -80,-52 -52,-96 0,-96 Z" fill="#00f0ff" opacity="0.65" transform="translate(-4, 0)" />
+    <path d="M 0,-96 C 52,-96 80,-52 76,6 C 72,56 36,90 0,94 C -36,90 -72,56 -76,6 C -80,-52 -52,-96 0,-96 Z" fill="#ff1e56" opacity="0.65" transform="translate(4, 0)" />
+
+    <!-- Mask Base -->
+    <path d="M 0,-96 C 52,-96 80,-52 76,6 C 72,56 36,90 0,94 C -36,90 -72,56 -76,6 C -80,-52 -52,-96 0,-96 Z" fill="url(#maskRed)" stroke="#050711" stroke-width="2.4" />
+
+    <!-- Mask Webbing -->
+    <g stroke="#240209" stroke-width="1.8" fill="none" opacity="0.72">
+      <line x1="0" y1="6" x2="0" y2="-96" />
+      <line x1="0" y1="6" x2="-42" y2="-84" />
+      <line x1="0" y1="6" x2="42" y2="-84" />
+      <line x1="0" y1="6" x2="-72" y2="-36" />
+      <line x1="0" y1="6" x2="72" y2="-36" />
+      <line x1="0" y1="6" x2="-74" y2="24" />
+      <line x1="0" y1="6" x2="74" y2="24" />
+      <line x1="0" y1="6" x2="-46" y2="74" />
+      <line x1="0" y1="6" x2="46" y2="74" />
+      <line x1="0" y1="6" x2="0" y2="94" />
+      <ellipse cx="0" cy="4" rx="28" ry="34" />
+      <ellipse cx="0" cy="2" rx="52" ry="62" />
+      <ellipse cx="0" cy="0" rx="70" ry="84" />
+    </g>
+
+    <!-- Sharp Iconic Spider-Man Eyes -->
+    <!-- Left Eye -->
+    <path d="M -8,8 C -20,-18 -48,-40 -66,-28 C -68,2 -46,34 -14,26 Z" fill="#070913" />
+    <path d="M -14,6 C -24,-13 -44,-30 -58,-21 C -59,0 -42,25 -18,19 Z" fill="#ffffff" />
+    <path d="M -22,-8 C -32,-16 -46,-21 -54,-18" stroke="#00f0ff" stroke-width="2" stroke-opacity="0.45" fill="none" stroke-linecap="round" />
+
+    <!-- Right Eye -->
+    <path d="M 8,8 C 20,-18 48,-40 66,-28 C 68,2 46,34 14,26 Z" fill="#070913" />
+    <path d="M 14,6 C 24,-13 44,-30 58,-21 C 59,0 42,25 18,19 Z" fill="#ffffff" />
+    <path d="M 22,-8 C 32,-16 46,-21 54,-18" stroke="#00f0ff" stroke-width="2" stroke-opacity="0.45" fill="none" stroke-linecap="round" />
+  </g>
+</svg>

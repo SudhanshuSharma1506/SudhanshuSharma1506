@@ -1,114 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 235" width="900" height="235" role="img" aria-label="2026 Multiverse Missions">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 235" width="900" height="235" role="img" aria-label="2026 Engineering Roadmap">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#050611" />
-      <stop offset="55%" stop-color="#110922" />
-      <stop offset="100%" stop-color="#1a071b" />
+      <stop offset="55%" stop-color="#0e0920" />
+      <stop offset="100%" stop-color="#17071a" />
     </linearGradient>
-    <linearGradient id="barCyan" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00f0ff" />
-      <stop offset="100%" stop-color="#ff1e56" />
-    </linearGradient>
-    <pattern id="halftone" width="14" height="14" patternUnits="userSpaceOnUse">
-      <circle cx="3.5" cy="3.5" r="1.2" fill="#ff1e56" fill-opacity="0.12" />
-      <circle cx="10.5" cy="10.5" r="1.0" fill="#00f0ff" fill-opacity="0.10" />
+    <pattern id="halftone" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#ff1e56" fill-opacity="0.1" />
+      <circle cx="12" cy="12" r="0.9" fill="#00f0ff" fill-opacity="0.09" />
     </pattern>
     <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="2.2" result="b" />
+      <feGaussianBlur stdDeviation="2" result="b" />
       <feMerge>
         <feMergeNode in="b" />
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
     <clipPath id="frameClip">
-      <rect x="0" y="0" width="900" height="235" rx="16" ry="16" />
+      <rect x="0" y="0" width="900" height="235" rx="14" ry="14" />
     </clipPath>
   </defs>
 
   <style>
     @keyframes nodePulse {
-      0%, 100% { opacity: 0.55; transform: scale(0.92); }
-      50%      { opacity: 1; transform: scale(1.15); }
+      0%, 100% { opacity: 0.6; transform: scale(0.92); }
+      50%      { opacity: 1; transform: scale(1.12); }
     }
-    @keyframes shimmer {
-      0%   { transform: translateX(-120px); }
-      100% { transform: translateX(420px); }
-    }
-    .p1 { transform-box: fill-box; transform-origin: center; animation: nodePulse 2.4s ease-in-out 0.0s infinite; }
-    .p2 { transform-box: fill-box; transform-origin: center; animation: nodePulse 2.4s ease-in-out 0.4s infinite; }
-    .p3 { transform-box: fill-box; transform-origin: center; animation: nodePulse 2.4s ease-in-out 0.8s infinite; }
-    .p4 { transform-box: fill-box; transform-origin: center; animation: nodePulse 2.4s ease-in-out 1.2s infinite; }
-    .p5 { transform-box: fill-box; transform-origin: center; animation: nodePulse 2.4s ease-in-out 1.6s infinite; }
-    .p6 { transform-box: fill-box; transform-origin: center; animation: nodePulse 2.4s ease-in-out 2.0s infinite; }
+    .p1 { transform-box: fill-box; transform-origin: center; animation: nodePulse 2.6s ease-in-out 0.0s infinite; }
+    .p2 { transform-box: fill-box; transform-origin: center; animation: nodePulse 2.6s ease-in-out 0.4s infinite; }
+    .p3 { transform-box: fill-box; transform-origin: center; animation: nodePulse 2.6s ease-in-out 0.8s infinite; }
+    .p4 { transform-box: fill-box; transform-origin: center; animation: nodePulse 2.6s ease-in-out 1.2s infinite; }
+    .p5 { transform-box: fill-box; transform-origin: center; animation: nodePulse 2.6s ease-in-out 1.6s infinite; }
+    .p6 { transform-box: fill-box; transform-origin: center; animation: nodePulse 2.6s ease-in-out 2.0s infinite; }
   </style>
 
   <g clip-path="url(#frameClip)">
     <rect width="900" height="235" fill="url(#bg)" />
     <rect width="900" height="235" fill="url(#halftone)" />
 
-    <!-- Header -->
-    <circle cx="34" cy="30" r="4" fill="#ff1e56" filter="url(#glow)" />
-    <text x="48" y="34" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#00f0ff" letter-spacing="1.4">2026 MULTIVERSE MISSIONS // ACTIVE QUESTS</text>
-    <text x="870" y="34" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#ffbe0b">SPIDER-SENSE TRACKER</text>
+    <circle cx="34" cy="30" r="3.6" fill="#ff1e56" filter="url(#glow)" />
+    <text x="48" y="34" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#00f0ff" letter-spacing="1.4">2026 ENGINEERING ROADMAP // MILESTONES</text>
+    <text x="870" y="34" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#94a3b8">IN PROGRESS</text>
     <line x1="28" y1="46" x2="872" y2="46" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1" />
 
-    <!-- Row 1 -->
-    <!-- Mission 1 -->
     <g transform="translate(28, 62)">
-      <rect width="410" height="44" rx="8" fill="#0b0f24" fill-opacity="0.9" stroke="#ff1e56" stroke-opacity="0.55" stroke-width="1.2" />
-      <polygon points="22,14 30,22 22,30 14,22" fill="#ff1e56" class="p1" filter="url(#glow)" />
+      <rect width="410" height="44" rx="7" fill="#0a0e21" stroke="#1e293b" stroke-width="1.2" />
+      <polygon points="22,14 29,22 22,30 15,22" fill="#ff1e56" class="p1" filter="url(#glow)" />
       <text x="44" y="27" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Complete Java Mastery</text>
-      <rect x="330" y="12" width="66" height="20" rx="4" fill="#ff1e56" fill-opacity="0.18" />
-      <text x="363" y="26" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#ff8fa3">CORE</text>
+      <rect x="322" y="12" width="74" height="20" rx="4" fill="#ff1e56" fill-opacity="0.14" />
+      <text x="359" y="26" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#ff8fa3">CORE</text>
     </g>
 
-    <!-- Mission 2 -->
     <g transform="translate(462, 62)">
-      <rect width="410" height="44" rx="8" fill="#0b0f24" fill-opacity="0.9" stroke="#00f0ff" stroke-opacity="0.55" stroke-width="1.2" />
-      <polygon points="22,14 30,22 22,30 14,22" fill="#00f0ff" class="p2" filter="url(#glow)" />
+      <rect width="410" height="44" rx="7" fill="#0a0e21" stroke="#1e293b" stroke-width="1.2" />
+      <polygon points="22,14 29,22 22,30 15,22" fill="#00f0ff" class="p2" filter="url(#glow)" />
       <text x="44" y="27" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Solve 300+ DSA Problems</text>
-      <rect x="330" y="12" width="66" height="20" rx="4" fill="#00f0ff" fill-opacity="0.18" />
-      <text x="363" y="26" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#67e8f9">300+ DSA</text>
+      <rect x="322" y="12" width="74" height="20" rx="4" fill="#00f0ff" fill-opacity="0.14" />
+      <text x="359" y="26" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#67e8f9">ALGORITHMS</text>
     </g>
 
-    <!-- Row 2 -->
-    <!-- Mission 3 -->
     <g transform="translate(28, 118)">
-      <rect width="410" height="44" rx="8" fill="#0b0f24" fill-opacity="0.9" stroke="#00f0ff" stroke-opacity="0.55" stroke-width="1.2" />
-      <polygon points="22,14 30,22 22,30 14,22" fill="#00f0ff" class="p3" filter="url(#glow)" />
+      <rect width="410" height="44" rx="7" fill="#0a0e21" stroke="#1e293b" stroke-width="1.2" />
+      <polygon points="22,14 29,22 22,30 15,22" fill="#00f0ff" class="p3" filter="url(#glow)" />
       <text x="44" y="27" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Build 10+ Real-World Projects</text>
-      <rect x="330" y="12" width="66" height="20" rx="4" fill="#00f0ff" fill-opacity="0.18" />
-      <text x="363" y="26" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#67e8f9">10+ APPS</text>
+      <rect x="322" y="12" width="74" height="20" rx="4" fill="#00f0ff" fill-opacity="0.14" />
+      <text x="359" y="26" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#67e8f9">PROJECTS</text>
     </g>
 
-    <!-- Mission 4 -->
     <g transform="translate(462, 118)">
-      <rect width="410" height="44" rx="8" fill="#0b0f24" fill-opacity="0.9" stroke="#ff1e56" stroke-opacity="0.55" stroke-width="1.2" />
-      <polygon points="22,14 30,22 22,30 14,22" fill="#ff1e56" class="p4" filter="url(#glow)" />
-      <text x="44" y="27" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Learn Backend Development</text>
-      <rect x="330" y="12" width="66" height="20" rx="4" fill="#ff1e56" fill-opacity="0.18" />
-      <text x="363" y="26" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#ff8fa3">BACKEND</text>
+      <rect width="410" height="44" rx="7" fill="#0a0e21" stroke="#1e293b" stroke-width="1.2" />
+      <polygon points="22,14 29,22 22,30 15,22" fill="#ff1e56" class="p4" filter="url(#glow)" />
+      <text x="44" y="27" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Backend System Architecture</text>
+      <rect x="322" y="12" width="74" height="20" rx="4" fill="#ff1e56" fill-opacity="0.14" />
+      <text x="359" y="26" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#ff8fa3">BACKEND</text>
     </g>
 
-    <!-- Row 3 -->
-    <!-- Mission 5 -->
     <g transform="translate(28, 174)">
-      <rect width="410" height="44" rx="8" fill="#0b0f24" fill-opacity="0.9" stroke="#ff1e56" stroke-opacity="0.55" stroke-width="1.2" />
-      <polygon points="22,14 30,22 22,30 14,22" fill="#ffbe0b" class="p5" filter="url(#glow)" />
+      <rect width="410" height="44" rx="7" fill="#0a0e21" stroke="#1e293b" stroke-width="1.2" />
+      <polygon points="22,14 29,22 22,30 15,22" fill="#ffbe0b" class="p5" filter="url(#glow)" />
       <text x="44" y="27" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Contribute to Open Source</text>
-      <rect x="330" y="12" width="66" height="20" rx="4" fill="#ffbe0b" fill-opacity="0.18" />
-      <text x="363" y="26" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#fde047">OSS</text>
+      <rect x="322" y="12" width="74" height="20" rx="4" fill="#ffbe0b" fill-opacity="0.14" />
+      <text x="359" y="26" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#fde047">OSS</text>
     </g>
 
-    <!-- Mission 6 -->
     <g transform="translate(462, 174)">
-      <rect width="410" height="44" rx="8" fill="#0b0f24" fill-opacity="0.9" stroke="#00f0ff" stroke-opacity="0.55" stroke-width="1.2" />
-      <polygon points="22,14 30,22 22,30 14,22" fill="#4ade80" class="p6" filter="url(#glow)" />
-      <text x="44" y="27" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Get a Great Internship</text>
-      <rect x="330" y="12" width="66" height="20" rx="4" fill="#4ade80" fill-opacity="0.18" />
-      <text x="363" y="26" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#86efac">TARGET</text>
+      <rect width="410" height="44" rx="7" fill="#0a0e21" stroke="#1e293b" stroke-width="1.2" />
+      <polygon points="22,14 29,22 22,30 15,22" fill="#4ade80" class="p6" filter="url(#glow)" />
+      <text x="44" y="27" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">SWE / Security Internship</text>
+      <rect x="322" y="12" width="74" height="20" rx="4" fill="#4ade80" fill-opacity="0.14" />
+      <text x="359" y="26" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#86efac">CAREER</text>
     </g>
 
-    <rect x="1" y="1" width="898" height="233" rx="16" ry="16" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5" />
+    <rect x="1" y="1" width="898" height="233" rx="14" ry="14" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.2" />
   </g>
 </svg>

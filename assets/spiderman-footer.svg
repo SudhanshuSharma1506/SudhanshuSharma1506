@@ -1,90 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 130" width="900" height="130" role="img" aria-label="Spider-Verse Footer Banner">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 110" width="900" height="110" role="img" aria-label="Sudhanshu Sharma Footer">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#050611" />
-      <stop offset="50%" stop-color="#110922" />
-      <stop offset="100%" stop-color="#1b071c" />
+      <stop offset="50%" stop-color="#0e0920" />
+      <stop offset="100%" stop-color="#17071a" />
     </linearGradient>
     <linearGradient id="horizon" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#ff1e56" stop-opacity="0" />
-      <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.16" />
     </linearGradient>
-    <pattern id="halftone" width="14" height="14" patternUnits="userSpaceOnUse">
-      <circle cx="3.5" cy="3.5" r="1.2" fill="#ff1e56" fill-opacity="0.12" />
-      <circle cx="10.5" cy="10.5" r="1.0" fill="#00f0ff" fill-opacity="0.10" />
+    <pattern id="halftone" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#ff1e56" fill-opacity="0.1" />
+      <circle cx="12" cy="12" r="0.9" fill="#00f0ff" fill-opacity="0.09" />
     </pattern>
     <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="2.5" result="b" />
+      <feGaussianBlur stdDeviation="2" result="b" />
       <feMerge>
         <feMergeNode in="b" />
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
     <clipPath id="frameClip">
-      <rect x="0" y="0" width="900" height="130" rx="16" ry="16" />
+      <rect x="0" y="0" width="900" height="110" rx="14" ry="14" />
     </clipPath>
   </defs>
 
   <style>
-    @keyframes dangle {
-      0%, 100% { transform: rotate(-6deg); }
-      50%      { transform: rotate(6deg); }
+    @keyframes pulseEmblem {
+      0%, 100% { opacity: 0.75; transform: scale(0.96); }
+      50%      { opacity: 1; transform: scale(1.06); }
     }
-    @keyframes glitchText {
-      0%, 86%, 100% { transform: translate(0, 0); opacity: 0; }
-      88% { transform: translate(-2.5px, 0.5px); opacity: 0.8; }
-      90% { transform: translate(2px, -0.5px); opacity: 0.65; }
-      92% { transform: translate(0, 0); opacity: 0; }
+    .emblem-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseEmblem 3s ease-in-out infinite;
     }
-    .mask-dangle {
-      transform-origin: 108px 0px;
-      animation: dangle 4.5s ease-in-out infinite;
-    }
-    .glitch-c { animation: glitchText 4.8s steps(2, end) infinite; }
   </style>
 
   <g clip-path="url(#frameClip)">
-    <rect width="900" height="130" fill="url(#bg)" />
-    <rect width="900" height="130" fill="url(#halftone)" />
-    <rect x="0" y="65" width="900" height="65" fill="url(#horizon)" />
+    <rect width="900" height="110" fill="url(#bg)" />
+    <rect width="900" height="110" fill="url(#halftone)" />
+    <rect x="0" y="55" width="900" height="55" fill="url(#horizon)" />
 
-    <!-- Skyline Silhouette -->
     <g fill="#060814">
-      <rect x="0" y="92" width="60" height="38" />
-      <rect x="64" y="78" width="46" height="52" />
-      <rect x="116" y="96" width="65" height="34" />
-      <rect x="730" y="84" width="54" height="46" />
-      <rect x="790" y="74" width="48" height="56" />
-      <rect x="844" y="90" width="56" height="40" />
+      <rect x="0" y="76" width="60" height="34" />
+      <rect x="64" y="64" width="46" height="46" />
+      <rect x="116" y="80" width="65" height="30" />
+      <rect x="730" y="68" width="54" height="42" />
+      <rect x="790" y="60" width="48" height="50" />
+      <rect x="844" y="74" width="56" height="36" />
     </g>
 
-    <!-- Corner Web Right -->
-    <g stroke="#e2e8f0" stroke-opacity="0.18" stroke-width="1" fill="none">
-      <line x1="900" y1="0" x2="800" y2="0" />
-      <line x1="900" y1="0" x2="816" y2="42" />
-      <line x1="900" y1="0" x2="848" y2="78" />
-      <line x1="900" y1="0" x2="886" y2="96" />
-      <path d="M 862,0 Q 870,22 900,34" />
-      <path d="M 832,0 Q 846,42 900,64" />
-    </g>
-
-    <!-- Dangling Mini Spider-Man Mask -->
-    <g class="mask-dangle">
-      <line x1="108" y1="0" x2="108" y2="44" stroke="#00f0ff" stroke-width="2.5" stroke-opacity="0.35" filter="url(#glow)" />
-      <line x1="108" y1="0" x2="108" y2="44" stroke="#f8fafc" stroke-width="1.4" />
-      <g transform="translate(108, 62) rotate(180)">
-        <path d="M 0,-18 C 10,-18 15,-9 14,2 C 13,12 7,17 0,18 C -7,17 -13,12 -14,2 C -15,-9 -10,-18 0,-18 Z" fill="#e61938" stroke="#050711" stroke-width="1" />
-        <path d="M -2,2 C -5,-3 -10,-8 -13,-6 C -13,0 -9,6 -3,5 Z" fill="#ffffff" stroke="#070913" stroke-width="1" />
-        <path d="M 2,2 C 5,-3 10,-8 13,-6 C 13,0 9,6 3,5 Z" fill="#ffffff" stroke="#070913" stroke-width="1" />
+    <g transform="translate(450, 32)">
+      <g class="emblem-pulse" fill="#ff1e56" filter="url(#glow)">
+        <ellipse cx="0" cy="0" rx="3" ry="4.5" />
+        <circle cx="0" cy="-5" r="2" />
+        <path d="M-2.2,-2.2 L-8,-7 M2.2,-2.2 L8,-7 M-2.5,0 L-9,0 M2.5,0 L9,0 M-2.2,2.2 L-8,7 M2.2,2.2 L8,7" stroke="#00f0ff" stroke-width="1.3" stroke-linecap="round" />
       </g>
     </g>
 
-    <!-- Center Quote & Sign-Off -->
-    <text x="450" y="54" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="18" font-weight="900" letter-spacing="1.8" fill="#00f0ff" class="glitch-c">WITH GREAT CODE COMES GREAT RESPONSIBILITY</text>
-    <text x="450" y="54" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="18" font-weight="900" letter-spacing="1.8" fill="#f8fafc">WITH GREAT CODE COMES GREAT RESPONSIBILITY</text>
+    <text x="450" y="64" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="1.6" fill="#f8fafc">SUDHANSHU SHARMA</text>
+    <text x="450" y="86" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" fill="#94a3b8">Java Developer  •  Cybersecurity Enthusiast  •  <tspan fill="#00f0ff">Building Secure &amp; Scalable Systems</tspan></text>
 
-    <text x="450" y="84" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600" fill="#ff8fa3">Thanks for swinging by my profile!  •  <tspan fill="#00f0ff">Sudhanshu Sharma (Earth-1506)</tspan></text>
-
-    <rect x="1" y="1" width="898" height="128" rx="16" ry="16" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5" />
+    <rect x="1" y="1" width="898" height="108" rx="14" ry="14" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.2" />
   </g>
 </svg>

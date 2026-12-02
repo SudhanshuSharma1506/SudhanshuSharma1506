@@ -1,28 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-label="Spider-Verse Tech Arsenal">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-label="Technical Stack and Capabilities">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#050611" />
-      <stop offset="50%" stop-color="#110922" />
-      <stop offset="100%" stop-color="#19071a" />
+      <stop offset="50%" stop-color="#0e0920" />
+      <stop offset="100%" stop-color="#17071a" />
     </linearGradient>
     <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ff1e56" stop-opacity="0.45" />
-      <stop offset="60%" stop-color="#00f0ff" stop-opacity="0.18" />
+      <stop offset="0%" stop-color="#ff1e56" stop-opacity="0.38" />
+      <stop offset="60%" stop-color="#00f0ff" stop-opacity="0.15" />
       <stop offset="100%" stop-color="#050611" stop-opacity="0" />
     </radialGradient>
-    <pattern id="halftone" width="14" height="14" patternUnits="userSpaceOnUse">
-      <circle cx="3.5" cy="3.5" r="1.2" fill="#ff1e56" fill-opacity="0.12" />
-      <circle cx="10.5" cy="10.5" r="1.0" fill="#00f0ff" fill-opacity="0.10" />
+    <pattern id="halftone" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#ff1e56" fill-opacity="0.1" />
+      <circle cx="12" cy="12" r="0.9" fill="#00f0ff" fill-opacity="0.09" />
     </pattern>
     <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="2.5" result="b" />
+      <feGaussianBlur stdDeviation="2.2" result="b" />
       <feMerge>
         <feMergeNode in="b" />
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
     <clipPath id="frameClip">
-      <rect x="0" y="0" width="900" height="220" rx="16" ry="16" />
+      <rect x="0" y="0" width="900" height="220" rx="14" ry="14" />
     </clipPath>
   </defs>
 
@@ -33,122 +33,105 @@
     }
     @keyframes spiderBeat {
       0%, 100% { transform: scale(1); }
-      50%      { transform: scale(1.08); }
+      50%      { transform: scale(1.06); }
     }
     @keyframes ringSpin {
       from { transform: rotate(0deg); }
       to   { transform: rotate(360deg); }
     }
-    .silk-flow {
-      stroke-dasharray: 8 10;
-      animation: webPulse 1.4s linear infinite;
-    }
-    .hub-beat {
-      transform-origin: 450px 124px;
-      animation: spiderBeat 2.6s ease-in-out infinite;
-    }
-    .hub-ring {
-      transform-origin: 450px 124px;
-      animation: ringSpin 18s linear infinite;
-    }
+    .silk-flow { stroke-dasharray: 8 10; animation: webPulse 1.6s linear infinite; }
+    .hub-beat { transform-origin: 450px 124px; animation: spiderBeat 2.8s ease-in-out infinite; }
+    .hub-ring { transform-origin: 450px 124px; animation: ringSpin 22s linear infinite; }
   </style>
 
   <g clip-path="url(#frameClip)">
     <rect width="900" height="220" fill="url(#bg)" />
     <rect width="900" height="220" fill="url(#halftone)" />
 
-    <!-- Header Bar -->
-    <text x="30" y="34" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#00f0ff" letter-spacing="1.5">WEB-SHOOTER LOADOUT // TECH ARSENAL</text>
-    <text x="870" y="34" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#ff4d6d">6 NODES ONLINE</text>
+    <text x="30" y="34" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#00f0ff" letter-spacing="1.4">TECHNICAL STACK // CORE CAPABILITIES</text>
+    <text x="870" y="34" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#94a3b8">ARCHITECTURE &amp; TOOLS</text>
     <line x1="28" y1="46" x2="872" y2="46" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1" />
 
-    <!-- Web Lines Connecting Hub (450, 124) to 6 Nodes -->
-    <g fill="none" stroke-width="1.6">
-      <path d="M 450,124 L 240,86" stroke="#ff1e56" stroke-opacity="0.35" />
-      <path d="M 450,124 L 240,86" stroke="#00f0ff" class="silk-flow" />
+    <!-- Animated Web Connections -->
+    <g fill="none" stroke-width="1.5">
+      <path d="M 450,124 L 266,84" stroke="#ff1e56" stroke-opacity="0.32" />
+      <path d="M 450,124 L 266,84" stroke="#00f0ff" class="silk-flow" />
 
-      <path d="M 450,124 L 240,136" stroke="#00f0ff" stroke-opacity="0.35" />
-      <path d="M 450,124 L 240,136" stroke="#ff1e56" class="silk-flow" />
+      <path d="M 450,124 L 266,134" stroke="#00f0ff" stroke-opacity="0.32" />
+      <path d="M 450,124 L 266,134" stroke="#ff1e56" class="silk-flow" />
 
-      <path d="M 450,124 L 240,186" stroke="#ff1e56" stroke-opacity="0.35" />
-      <path d="M 450,124 L 240,186" stroke="#ffbe0b" class="silk-flow" />
+      <path d="M 450,124 L 266,184" stroke="#ff1e56" stroke-opacity="0.32" />
+      <path d="M 450,124 L 266,184" stroke="#ffbe0b" class="silk-flow" />
 
-      <path d="M 450,124 L 660,86" stroke="#00f0ff" stroke-opacity="0.35" />
-      <path d="M 450,124 L 660,86" stroke="#00f0ff" class="silk-flow" />
+      <path d="M 450,124 L 634,84" stroke="#00f0ff" stroke-opacity="0.32" />
+      <path d="M 450,124 L 634,84" stroke="#00f0ff" class="silk-flow" />
 
-      <path d="M 450,124 L 660,136" stroke="#ff1e56" stroke-opacity="0.35" />
-      <path d="M 450,124 L 660,136" stroke="#ff1e56" class="silk-flow" />
+      <path d="M 450,124 L 634,134" stroke="#ff1e56" stroke-opacity="0.32" />
+      <path d="M 450,124 L 634,134" stroke="#ff1e56" class="silk-flow" />
 
-      <path d="M 450,124 L 660,186" stroke="#00f0ff" stroke-opacity="0.35" />
-      <path d="M 450,124 L 660,186" stroke="#c77dff" class="silk-flow" />
+      <path d="M 450,124 L 634,184" stroke="#00f0ff" stroke-opacity="0.32" />
+      <path d="M 450,124 L 634,184" stroke="#c77dff" class="silk-flow" />
     </g>
 
-    <!-- Center Spider Hub -->
-    <circle cx="450" cy="124" r="56" fill="url(#hubGlow)" />
+    <!-- Center Spider Core -->
+    <circle cx="450" cy="124" r="54" fill="url(#hubGlow)" />
     <g class="hub-ring">
-      <circle cx="450" cy="124" r="38" fill="none" stroke="#00f0ff" stroke-width="1.6" stroke-dasharray="16 10" stroke-opacity="0.7" />
-      <circle cx="450" cy="124" r="30" fill="none" stroke="#ff1e56" stroke-width="1.4" stroke-dasharray="10 8" stroke-opacity="0.7" />
+      <circle cx="450" cy="124" r="37" fill="none" stroke="#00f0ff" stroke-width="1.4" stroke-dasharray="16 10" stroke-opacity="0.65" />
+      <circle cx="450" cy="124" r="29" fill="none" stroke="#ff1e56" stroke-width="1.3" stroke-dasharray="10 8" stroke-opacity="0.65" />
     </g>
     <g class="hub-beat">
-      <circle cx="450" cy="124" r="22" fill="#090c1a" stroke="#ff1e56" stroke-width="2" filter="url(#glow)" />
-      <!-- Spider Emblem -->
+      <circle cx="450" cy="124" r="21" fill="#090c1a" stroke="#ff1e56" stroke-width="1.8" filter="url(#glow)" />
       <g transform="translate(450, 124)" fill="#f8fafc">
-        <ellipse cx="0" cy="1" rx="3.4" ry="5.5" />
-        <circle cx="0" cy="-6" r="2.3" />
-        <path d="M-2.5,-3 L-9,-10 L-12,-6 M2.5,-3 L9,-10 L12,-6 M-3,0 L-11,-3 L-14,2 M3,0 L11,-3 L14,2 M-3,3 L-10,7 L-12,13 M3,3 L10,7 L12,13" stroke="#00f0ff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        <ellipse cx="0" cy="1" rx="3.2" ry="5.2" />
+        <circle cx="0" cy="-5.6" r="2.1" />
+        <path d="M-2.4,-2.8 L-8.5,-9.5 L-11,-5.5 M2.4,-2.8 L8.5,-9.5 L11,-5.5 M-3,0 L-10.5,-3 L-13,2 M3,0 L10.5,-3 L13,2 M-3,3 L-9.5,7 L-11.5,12 M3,3 L9.5,7 L11.5,12" stroke="#00f0ff" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
       </g>
     </g>
 
-    <!-- LEFT NODES -->
-    <!-- 1. Java -->
-    <g transform="translate(36, 66)">
-      <rect width="210" height="36" rx="8" fill="#0b0f24" stroke="#ff1e56" stroke-width="1.4" />
-      <circle cx="18" cy="18" r="5" fill="#ffbe0b" filter="url(#glow)" />
-      <text x="34" y="22" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#f8fafc">Java</text>
-      <text x="196" y="22" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#ff8fa3">CORE // OOP</text>
+    <!-- Left Nodes -->
+    <g transform="translate(26, 66)">
+      <rect width="242" height="36" rx="7" fill="#0a0e21" stroke="#ff1e56" stroke-opacity="0.7" stroke-width="1.2" />
+      <circle cx="18" cy="18" r="4.5" fill="#ffbe0b" filter="url(#glow)" />
+      <text x="34" y="22" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="800" fill="#f8fafc">Java &amp; Python</text>
+      <text x="228" y="22" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#ff8fa3">CORE</text>
     </g>
 
-    <!-- 2. DSA -->
-    <g transform="translate(36, 116)">
-      <rect width="210" height="36" rx="8" fill="#0b0f24" stroke="#00f0ff" stroke-width="1.4" />
-      <circle cx="18" cy="18" r="5" fill="#00f0ff" filter="url(#glow)" />
-      <text x="34" y="22" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#f8fafc">DSA</text>
-      <text x="196" y="22" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#67e8f9">ALGORITHMS</text>
+    <g transform="translate(26, 116)">
+      <rect width="242" height="36" rx="7" fill="#0a0e21" stroke="#00f0ff" stroke-opacity="0.7" stroke-width="1.2" />
+      <circle cx="18" cy="18" r="4.5" fill="#00f0ff" filter="url(#glow)" />
+      <text x="34" y="22" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="800" fill="#f8fafc">DSA &amp; Algorithms</text>
+      <text x="228" y="22" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#67e8f9">JAVA</text>
     </g>
 
-    <!-- 3. Cybersecurity -->
-    <g transform="translate(36, 166)">
-      <rect width="210" height="36" rx="8" fill="#0b0f24" stroke="#ff1e56" stroke-width="1.4" />
-      <circle cx="18" cy="18" r="5" fill="#ff1e56" filter="url(#glow)" />
-      <text x="34" y="22" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#f8fafc">Cybersecurity</text>
-      <text x="196" y="22" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#ff8fa3">DEFENSE</text>
+    <g transform="translate(26, 166)">
+      <rect width="242" height="36" rx="7" fill="#0a0e21" stroke="#ff1e56" stroke-opacity="0.7" stroke-width="1.2" />
+      <circle cx="18" cy="18" r="4.5" fill="#ff1e56" filter="url(#glow)" />
+      <text x="34" y="22" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="800" fill="#f8fafc">Cybersecurity</text>
+      <text x="228" y="22" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#ff8fa3">IDS / NET</text>
     </g>
 
-    <!-- RIGHT NODES -->
-    <!-- 4. Linux -->
-    <g transform="translate(654, 66)">
-      <rect width="210" height="36" rx="8" fill="#0b0f24" stroke="#00f0ff" stroke-width="1.4" />
-      <circle cx="18" cy="18" r="5" fill="#ffbe0b" filter="url(#glow)" />
-      <text x="34" y="22" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#f8fafc">Linux</text>
-      <text x="196" y="22" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#67e8f9">SHELL // OS</text>
+    <!-- Right Nodes -->
+    <g transform="translate(632, 66)">
+      <rect width="242" height="36" rx="7" fill="#0a0e21" stroke="#00f0ff" stroke-opacity="0.7" stroke-width="1.2" />
+      <circle cx="18" cy="18" r="4.5" fill="#ffbe0b" filter="url(#glow)" />
+      <text x="34" y="22" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="800" fill="#f8fafc">Linux</text>
+      <text x="228" y="22" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#67e8f9">SHELL &amp; OS</text>
     </g>
 
-    <!-- 5. Git & GitHub -->
-    <g transform="translate(654, 116)">
-      <rect width="210" height="36" rx="8" fill="#0b0f24" stroke="#ff1e56" stroke-width="1.4" />
-      <circle cx="18" cy="18" r="5" fill="#ff1e56" filter="url(#glow)" />
-      <text x="34" y="22" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#f8fafc">Git &amp; GitHub</text>
-      <text x="196" y="22" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#ff8fa3">WORKFLOW</text>
+    <g transform="translate(632, 116)">
+      <rect width="242" height="36" rx="7" fill="#0a0e21" stroke="#ff1e56" stroke-opacity="0.7" stroke-width="1.2" />
+      <circle cx="18" cy="18" r="4.5" fill="#ff1e56" filter="url(#glow)" />
+      <text x="34" y="22" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="800" fill="#f8fafc">Git &amp; GitHub</text>
+      <text x="228" y="22" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#ff8fa3">WORKFLOW</text>
     </g>
 
-    <!-- 6. Backend & VS Code -->
-    <g transform="translate(654, 166)">
-      <rect width="210" height="36" rx="8" fill="#0b0f24" stroke="#00f0ff" stroke-width="1.4" />
-      <circle cx="18" cy="18" r="5" fill="#c77dff" filter="url(#glow)" />
-      <text x="32" y="22" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#f8fafc">Backend &amp; VS Code</text>
-      <text x="198" y="22" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#d8b4fe">BUILD</text>
+    <g transform="translate(632, 166)">
+      <rect width="242" height="36" rx="7" fill="#0a0e21" stroke="#00f0ff" stroke-opacity="0.7" stroke-width="1.2" />
+      <circle cx="18" cy="18" r="4.5" fill="#c77dff" filter="url(#glow)" />
+      <text x="34" y="22" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="800" fill="#f8fafc">Backend &amp; Tooling</text>
+      <text x="228" y="22" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#d8b4fe">API / IDE</text>
     </g>
 
-    <rect x="1" y="1" width="898" height="218" rx="16" ry="16" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5" />
+    <rect x="1" y="1" width="898" height="218" rx="14" ry="14" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.2" />
   </g>
 </svg>
