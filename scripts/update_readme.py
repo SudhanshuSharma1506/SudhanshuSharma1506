@@ -22,7 +22,7 @@ from xml.sax.saxutils import escape
 USERNAME = os.environ.get("GITHUB_USERNAME", "SudhanshuSharma1506")
 ROOT = Path(__file__).resolve().parent.parent
 README_PATH = ROOT / "README.md"
-SVG_PATH = ROOT / "assets" / "ink-skyline.svg"
+SVG_PATH = ROOT / "assets" / "lunar-skyline.svg"
 
 START_MARKER = "<!-- ACTIVITY:START -->"
 END_MARKER = "<!-- ACTIVITY:END -->"
@@ -224,7 +224,7 @@ def fallback_data(username: str) -> dict:
     }
 
 
-def iso_project(gx: float, gy: float, gz: float, ox: float, oy: float, scale: float = 28.0) -> tuple[float, float]:
+def iso_project(gx: float, gy: float, gz: float, ox: float, oy: float, scale: float = 24.0) -> tuple[float, float]:
     sx = ox + (gx - gy) * scale * 0.866
     sy = oy + (gx + gy) * scale * 0.5 - gz
     return sx, sy
@@ -287,15 +287,11 @@ def render_monolith(
 
 def render_dark_moon(cx: float, cy: float, r: float, phase: float) -> str:
     """Render a moody dark-moon eclipse whose crescent side follows the real lunar phase."""
-    # Offset the occulting shadow disc horizontally based on phase
-    # Waxing (0 < phase < 0.5): lit limb on right; Waning (>= 0.5): lit limb on left
     if phase <= 0.5:
-        # 0 -> tiny eclipse rim; 0.5 -> broader dim slate crescent
-        shift = -(8.0 + (phase / 0.5) * 42.0)
+        shift = -(10.0 + (phase / 0.5) * 34.0)
     else:
-        shift = 8.0 + ((1.0 - phase) / 0.5) * 42.0
+        shift = 10.0 + ((1.0 - phase) / 0.5) * 34.0
 
-    # Limb arc side for outer highlight
     limb_x1, limb_y1 = cx, cy - r
     limb_x2, limb_y2 = cx, cy + r
     sweep = 1 if phase <= 0.5 else 0
@@ -303,21 +299,20 @@ def render_dark_moon(cx: float, cy: float, r: float, phase: float) -> str:
     return f"""
     <!-- Dark Moon Eclipse & Breathing Corona -->
     <g>
-      <circle cx="{cx}" cy="{cy}" r="{r + 44}" fill="url(#moonCorona)" class="corona-breathe" />
-      <circle cx="{cx}" cy="{cy}" r="{r + 6}" fill="none" stroke="#93C5FD" stroke-opacity="0.22" stroke-width="1.2" filter="url(#softGlow)" class="corona-breathe" />
+      <circle cx="{cx}" cy="{cy}" r="{r + 48}" fill="url(#moonCorona)" class="corona-breathe" />
+      <circle cx="{cx}" cy="{cy}" r="{r + 4}" fill="none" stroke="#93C5FD" stroke-opacity="0.38" stroke-width="1.4" filter="url(#softGlow)" class="corona-breathe" />
 
-      <!-- Dim slate lunar body clipped, then occulted by pitch-dark umbra -->
-      <circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#moonSurface)" stroke="#1E293B" stroke-width="0.9" />
+      <!-- Sculpted slate lunar body clipped, then occulted by pitch-dark umbra -->
+      <circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#moonSurface)" stroke="#334155" stroke-width="1" />
       <g clip-path="url(#moonClip)">
-        <!-- Subtle lunar mare shading -->
-        <circle cx="{cx - 18}" cy="{cy - 14}" r="22" fill="#0B1220" opacity="0.55" />
-        <circle cx="{cx + 22}" cy="{cy + 16}" r="18" fill="#0B1220" opacity="0.45" />
-        <circle cx="{cx + 8}" cy="{cy - 24}" r="12" fill="#0B1220" opacity="0.4" />
+        <circle cx="{cx - 15}" cy="{cy - 12}" r="18" fill="#1E293B" opacity="0.65" />
+        <circle cx="{cx + 18}" cy="{cy + 14}" r="15" fill="#1E293B" opacity="0.55" />
+        <circle cx="{cx + 6}" cy="{cy - 20}" r="10" fill="#0F172A" opacity="0.5" />
         <!-- Occulting dark shadow -->
-        <circle cx="{cx + shift:.1f}" cy="{cy - 2}" r="{r + 1.5}" fill="#04060B" />
+        <circle cx="{cx + shift:.1f}" cy="{cy - 1.5}" r="{r + 1.5}" fill="#030509" />
       </g>
-      <!-- Razor-thin eclipse limb highlight -->
-      <path d="M {limb_x1},{limb_y1} A {r},{r} 0 0,{sweep} {limb_x2},{limb_y2}" fill="none" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="1.3" filter="url(#softGlow)" />
+      <!-- Crisp silver-blue eclipse limb highlight -->
+      <path d="M {limb_x1},{limb_y1} A {r},{r} 0 0,{sweep} {limb_x2},{limb_y2}" fill="none" stroke="#BAE6FD" stroke-opacity="0.82" stroke-width="1.8" filter="url(#softGlow)" />
     </g>"""
 
 
@@ -336,7 +331,7 @@ def render_ink_skyline_svg(data: dict) -> str:
         slot_idx = slot_order[idx]
         gx, gy = grid_slots[slot_idx]
         norm = math.log1p(repo["size"]) / math.log1p(max_size)
-        height = (52.0 + norm * 54.0) if idx < 4 else (26.0 + norm * 42.0)
+        height = (40.0 + norm * 42.0) if idx < 4 else (22.0 + norm * 32.0)
         placed.append({
             "gx": gx,
             "gy": gy,
@@ -347,8 +342,8 @@ def render_ink_skyline_svg(data: dict) -> str:
         })
 
     placed.sort(key=lambda b: (b["gx"] + b["gy"], b["gx"]))
-    ox, oy = 450.0, 182.0
-    moon_cx, moon_cy, moon_r = 450.0, 134.0, 74.0
+    ox, oy = 450.0, 198.0
+    moon_cx, moon_cy, moon_r = 450.0, 112.0, 56.0
 
     prisms = []
     callouts_data = []
@@ -409,14 +404,14 @@ def render_ink_skyline_svg(data: dict) -> str:
       <stop offset="100%" stop-color="#05070C" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="moonCorona" cx="50%" cy="50%" r="50%">
-      <stop offset="45%" stop-color="#60A5FA" stop-opacity="0.28" />
-      <stop offset="72%" stop-color="#312E81" stop-opacity="0.12" />
+      <stop offset="38%" stop-color="#60A5FA" stop-opacity="0.42" />
+      <stop offset="68%" stop-color="#3730A3" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#05070C" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="moonSurface" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1E293B" />
-      <stop offset="60%" stop-color="#0F172A" />
-      <stop offset="100%" stop-color="#060913" />
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="55%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#090D16" />
     </linearGradient>
     <linearGradient id="inkPool" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#060911" stop-opacity="0" />
@@ -467,10 +462,10 @@ def render_ink_skyline_svg(data: dict) -> str:
       0%   {{ transform: translateX(-320px); }}
       100% {{ transform: translateX(980px); }}
     }}
-    .corona-breathe {{ animation: coronaBreathe 7.5s ease-in-out infinite; }}
-    .orbit-spin {{ transform-origin: 0px 0px; animation: orbitSpin 38s linear infinite; }}
-    .ripple-a {{ transform-origin: 450px 218px; animation: rippleOut 8.5s ease-out infinite; }}
-    .ripple-b {{ transform-origin: 450px 218px; animation: rippleOut 8.5s ease-out 4.25s infinite; }}
+    .corona-breathe {{ animation: coronaBreathe 7s ease-in-out infinite; }}
+    .orbit-spin {{ transform-origin: 0px 0px; animation: orbitSpin 24s linear infinite; }}
+    .ripple-a {{ transform-origin: 450px 226px; animation: rippleOut 8s ease-out infinite; }}
+    .ripple-b {{ transform-origin: 450px 226px; animation: rippleOut 8s ease-out 4s infinite; }}
     .mist-1 {{ animation: mistFloat 10s ease-in-out infinite; }}
     .mist-2 {{ animation: mistFloat 12s ease-in-out 3.5s infinite; }}
     .mist-3 {{ animation: mistFloat 11s ease-in-out 6.5s infinite; }}
@@ -495,25 +490,25 @@ def render_ink_skyline_svg(data: dict) -> str:
     <text x="876" y="30" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#64748B">{phase_label} ({illum}%)  ·  {data['public_repos']} REPOS</text>
     <line x1="24" y1="44" x2="876" y2="44" stroke="#1E293B" stroke-width="0.9" />
 
-    <!-- Tilted Lunar Orbital Ring (back half) -->
-    <g transform="translate({moon_cx}, {moon_cy}) rotate(-13) scale(1, 0.25)">
-      <circle cx="0" cy="0" r="142" fill="none" stroke="#334155" stroke-opacity="0.42" stroke-width="2.4" />
+    <!-- Tilted Lunar Orbital Ring -->
+    <g transform="translate({moon_cx}, {moon_cy}) rotate(-13) scale(1, 0.24)">
+      <circle cx="0" cy="0" r="132" fill="none" stroke="#60A5FA" stroke-opacity="0.34" stroke-width="2.6" />
       <g class="orbit-spin">
-        <ellipse cx="142" cy="0" rx="2.3" ry="9.2" fill="#93C5FD" opacity="0.85" />
+        <ellipse cx="132" cy="0" rx="2.8" ry="11.5" fill="#BAE6FD" opacity="0.95" />
       </g>
     </g>
 
     {moon_svg}
 
     <!-- Subtle Moonlit Mist Motes -->
-    <circle cx="364" cy="158" r="1.2" fill="#93C5FD" class="mist-1" />
-    <circle cx="534" cy="148" r="1.1" fill="#2DD4BF" class="mist-2" />
-    <circle cx="446" cy="112" r="1.0" fill="#E2E8F0" class="mist-3" />
+    <circle cx="364" cy="144" r="1.4" fill="#BAE6FD" class="mist-1" />
+    <circle cx="534" cy="134" r="1.3" fill="#2DD4BF" class="mist-2" />
+    <circle cx="446" cy="92" r="1.2" fill="#E2E8F0" class="mist-3" />
 
     <!-- Expanding Dark-Water Ink Ripples -->
-    <ellipse cx="450" cy="218" rx="176" ry="46" fill="#020307" stroke="#1E293B" stroke-width="1" />
-    <ellipse cx="450" cy="218" rx="146" ry="38" fill="none" stroke="#60A5FA" stroke-width="0.9" class="ripple-a" />
-    <ellipse cx="450" cy="218" rx="146" ry="38" fill="none" stroke="#818CF8" stroke-width="0.8" class="ripple-b" />
+    <ellipse cx="450" cy="226" rx="164" ry="42" fill="#020307" stroke="#1E293B" stroke-width="1" />
+    <ellipse cx="450" cy="226" rx="142" ry="36" fill="none" stroke="#60A5FA" stroke-opacity="0.65" stroke-width="1.1" class="ripple-a" />
+    <ellipse cx="450" cy="226" rx="142" ry="36" fill="none" stroke="#818CF8" stroke-opacity="0.55" stroke-width="1" class="ripple-b" />
 
     <!-- Liquid Ink Horizon Tendrils -->
     <path d="M 140,254 Q 250,220 355,246 T 560,240 T 775,254 L 775,274 L 140,274 Z" fill="#030408" opacity="0.9" />
@@ -524,7 +519,9 @@ def render_ink_skyline_svg(data: dict) -> str:
     {"".join(callout_svgs)}
 
     <!-- Subtle Slow Moonlight Sweep Across Skyline -->
-    <rect x="0" y="45" width="220" height="225" fill="url(#moonSweepGrad)" transform="skewX(-18)" class="moon-sweep" />
+    <g transform="skewX(-18)">
+      <rect x="0" y="45" width="220" height="225" fill="url(#moonSweepGrad)" class="moon-sweep" />
+    </g>
 
     <!-- Bottom Ink Gradient & Telemetry -->
     <rect x="0" y="242" width="900" height="62" fill="url(#inkPool)" />

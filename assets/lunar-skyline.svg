@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 304" width="900" height="304" role="img" aria-label="Sudhanshu Sharma — Dark Moon Repository Skyline">
+  <defs>
+    <radialGradient id="abyssGlow" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.28" />
+      <stop offset="50%" stop-color="#1E1B4B" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#05070C" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="moonCorona" cx="50%" cy="50%" r="50%">
+      <stop offset="38%" stop-color="#60A5FA" stop-opacity="0.42" />
+      <stop offset="68%" stop-color="#3730A3" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#05070C" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="moonSurface" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="55%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#090D16" />
+    </linearGradient>
+    <linearGradient id="inkPool" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#060911" stop-opacity="0" />
+      <stop offset="100%" stop-color="#020306" stop-opacity="0.97" />
+    </linearGradient>
+    <linearGradient id="moonSweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0" />
+      <stop offset="50%" stop-color="#93C5FD" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#93C5FD" stop-opacity="0" />
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="clip">
+      <rect width="900" height="304" rx="10" ry="10" />
+    </clipPath>
+    <clipPath id="moonClip">
+      <circle cx="450.0" cy="112.0" r="56.0" />
+    </clipPath>
+    <clipPath id="barClip">
+      <rect x="24" y="280" width="852" height="3.5" rx="1.75" ry="1.75" />
+    </clipPath>
+  </defs>
+
+  <style>
+    @keyframes coronaBreathe {
+      0%, 100% { opacity: 0.45; }
+      50%      { opacity: 0.92; }
+    }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes rippleOut {
+      0%   { transform: scale(0.84); opacity: 0.42; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    @keyframes mistFloat {
+      0%   { transform: translateY(8px); opacity: 0; }
+      40%  { opacity: 0.45; }
+      100% { transform: translateY(-14px); opacity: 0; }
+    }
+    @keyframes sweepMoon {
+      0%   { transform: translateX(-320px); }
+      100% { transform: translateX(980px); }
+    }
+    .corona-breathe { animation: coronaBreathe 7s ease-in-out infinite; }
+    .orbit-spin { transform-origin: 0px 0px; animation: orbitSpin 24s linear infinite; }
+    .ripple-a { transform-origin: 450px 226px; animation: rippleOut 8s ease-out infinite; }
+    .ripple-b { transform-origin: 450px 226px; animation: rippleOut 8s ease-out 4s infinite; }
+    .mist-1 { animation: mistFloat 10s ease-in-out infinite; }
+    .mist-2 { animation: mistFloat 12s ease-in-out 3.5s infinite; }
+    .mist-3 { animation: mistFloat 11s ease-in-out 6.5s infinite; }
+    .moon-sweep { animation: sweepMoon 14s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#clip)">
+    <rect width="900" height="304" fill="#05070C" />
+    <rect width="900" height="304" fill="url(#abyssGlow)" />
+
+    <!-- Subtle Distant Stars (muted, low-opacity) -->
+    <circle cx="118" cy="74" r="0.9" fill="#93C5FD" opacity="0.35" />
+    <circle cx="248" cy="62" r="0.8" fill="#E2E8F0" opacity="0.25" />
+    <circle cx="662" cy="68" r="0.9" fill="#93C5FD" opacity="0.32" />
+    <circle cx="792" cy="82" r="0.8" fill="#E2E8F0" opacity="0.24" />
+    <circle cx="312" cy="126" r="0.7" fill="#93C5FD" opacity="0.22" />
+    <circle cx="596" cy="118" r="0.7" fill="#93C5FD" opacity="0.22" />
+
+    <!-- Header Strip -->
+    <text x="24" y="30" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.4" fill="#E2E8F0">SUDHANSHU SHARMA</text>
+    <text x="196" y="30" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#64748B">Systems · Concurrency · Security</text>
+    <text x="876" y="30" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#64748B">WAXING CRESCENT (33%)  ·  21 REPOS</text>
+    <line x1="24" y1="44" x2="876" y2="44" stroke="#1E293B" stroke-width="0.9" />
+
+    <!-- Tilted Lunar Orbital Ring -->
+    <g transform="translate(450.0, 112.0) rotate(-13) scale(1, 0.24)">
+      <circle cx="0" cy="0" r="132" fill="none" stroke="#60A5FA" stroke-opacity="0.34" stroke-width="2.6" />
+      <g class="orbit-spin">
+        <ellipse cx="132" cy="0" rx="2.8" ry="11.5" fill="#BAE6FD" opacity="0.95" />
+      </g>
+    </g>
+
+    
+    <!-- Dark Moon Eclipse & Breathing Corona -->
+    <g>
+      <circle cx="450.0" cy="112.0" r="104.0" fill="url(#moonCorona)" class="corona-breathe" />
+      <circle cx="450.0" cy="112.0" r="60.0" fill="none" stroke="#93C5FD" stroke-opacity="0.38" stroke-width="1.4" filter="url(#softGlow)" class="corona-breathe" />
+
+      <!-- Sculpted slate lunar body clipped, then occulted by pitch-dark umbra -->
+      <circle cx="450.0" cy="112.0" r="56.0" fill="url(#moonSurface)" stroke="#334155" stroke-width="1" />
+      <g clip-path="url(#moonClip)">
+        <circle cx="435.0" cy="100.0" r="18" fill="#1E293B" opacity="0.65" />
+        <circle cx="468.0" cy="126.0" r="15" fill="#1E293B" opacity="0.55" />
+        <circle cx="456.0" cy="92.0" r="10" fill="#0F172A" opacity="0.5" />
+        <!-- Occulting dark shadow -->
+        <circle cx="426.7" cy="110.5" r="57.5" fill="#030509" />
+      </g>
+      <!-- Crisp silver-blue eclipse limb highlight -->
+      <path d="M 450.0,56.0 A 56.0,56.0 0 0,1 450.0,168.0" fill="none" stroke="#BAE6FD" stroke-opacity="0.82" stroke-width="1.8" filter="url(#softGlow)" />
+    </g>
+
+    <!-- Subtle Moonlit Mist Motes -->
+    <circle cx="364" cy="144" r="1.4" fill="#BAE6FD" class="mist-1" />
+    <circle cx="534" cy="134" r="1.3" fill="#2DD4BF" class="mist-2" />
+    <circle cx="446" cy="92" r="1.2" fill="#E2E8F0" class="mist-3" />
+
+    <!-- Expanding Dark-Water Ink Ripples -->
+    <ellipse cx="450" cy="226" rx="164" ry="42" fill="#020307" stroke="#1E293B" stroke-width="1" />
+    <ellipse cx="450" cy="226" rx="142" ry="36" fill="none" stroke="#60A5FA" stroke-opacity="0.65" stroke-width="1.1" class="ripple-a" />
+    <ellipse cx="450" cy="226" rx="142" ry="36" fill="none" stroke="#818CF8" stroke-opacity="0.55" stroke-width="1" class="ripple-b" />
+
+    <!-- Liquid Ink Horizon Tendrils -->
+    <path d="M 140,254 Q 250,220 355,246 T 560,240 T 775,254 L 775,274 L 140,274 Z" fill="#030408" opacity="0.9" />
+    <path d="M 190,256 Q 315,234 450,250 T 710,256" fill="none" stroke="#60A5FA" stroke-opacity="0.2" stroke-width="1" />
+
+    <!-- Isometric Obsidian Monoliths -->
+    <g><polygon points="431.3,159.0 450.0,169.8 450.0,219.6 431.3,208.8" fill="#080D16" stroke="#121A28" stroke-width="0.75" /><polygon points="450.0,169.8 468.7,159.0 468.7,208.8 450.0,219.6" fill="#04060B" stroke="#121A28" stroke-width="0.75" /><line x1="450.0" y1="169.8" x2="450.0" y2="219.6" stroke="#1E293B" stroke-opacity="0.4" stroke-width="0.9" /><polygon points="450.0,148.2 468.7,159.0 450.0,169.8 431.3,159.0" fill="#0C121E" stroke="#1E293B" stroke-width="0.8" /></g><g><polygon points="404.3,143.5 423.0,154.3 423.0,235.2 404.3,224.4" fill="#080D16" stroke="#121A28" stroke-width="0.75" /><polygon points="423.0,154.3 441.7,143.5 441.7,224.4 423.0,235.2" fill="#04060B" stroke="#121A28" stroke-width="0.75" /><line x1="423.0" y1="154.3" x2="423.0" y2="235.2" stroke="#60A5FA" stroke-opacity="0.72" stroke-width="0.9" /><polygon points="423.0,132.7 441.7,143.5 423.0,154.3 404.3,143.5" fill="#131D30" stroke="#60A5FA" stroke-width="1.1" /><polyline points="404.3,143.5 423.0,132.7 441.7,143.5" fill="none" stroke="#60A5FA" stroke-width="1.25" stroke-opacity="0.9" /></g><g><polygon points="458.3,144.3 477.0,155.1 477.0,235.2 458.3,224.4" fill="#080D16" stroke="#121A28" stroke-width="0.75" /><polygon points="477.0,155.1 495.7,144.3 495.7,224.4 477.0,235.2" fill="#04060B" stroke="#121A28" stroke-width="0.75" /><line x1="477.0" y1="155.1" x2="477.0" y2="235.2" stroke="#60A5FA" stroke-opacity="0.72" stroke-width="0.9" /><polygon points="477.0,133.5 495.7,144.3 477.0,155.1 458.3,144.3" fill="#131D30" stroke="#60A5FA" stroke-width="1.1" /><polyline points="458.3,144.3 477.0,133.5 495.7,144.3" fill="none" stroke="#60A5FA" stroke-width="1.25" stroke-opacity="0.9" /></g><g><polygon points="377.3,192.6 396.0,203.4 396.0,250.8 377.3,240.0" fill="#080D16" stroke="#121A28" stroke-width="0.75" /><polygon points="396.0,203.4 414.7,192.6 414.7,240.0 396.0,250.8" fill="#04060B" stroke="#121A28" stroke-width="0.75" /><line x1="396.0" y1="203.4" x2="396.0" y2="250.8" stroke="#1E293B" stroke-opacity="0.4" stroke-width="0.9" /><polygon points="396.0,181.8 414.7,192.6 396.0,203.4 377.3,192.6" fill="#0C121E" stroke="#1E293B" stroke-width="0.8" /></g><g><polygon points="431.3,189.0 450.0,199.8 450.0,250.8 431.3,240.0" fill="#080D16" stroke="#121A28" stroke-width="0.75" /><polygon points="450.0,199.8 468.7,189.0 468.7,240.0 450.0,250.8" fill="#04060B" stroke="#121A28" stroke-width="0.75" /><line x1="450.0" y1="199.8" x2="450.0" y2="250.8" stroke="#1E293B" stroke-opacity="0.4" stroke-width="0.9" /><polygon points="450.0,178.2 468.7,189.0 450.0,199.8 431.3,189.0" fill="#0C121E" stroke="#1E293B" stroke-width="0.8" /></g><g><polygon points="485.3,191.1 504.0,201.9 504.0,250.8 485.3,240.0" fill="#080D16" stroke="#121A28" stroke-width="0.75" /><polygon points="504.0,201.9 522.7,191.1 522.7,240.0 504.0,250.8" fill="#04060B" stroke="#121A28" stroke-width="0.75" /><line x1="504.0" y1="201.9" x2="504.0" y2="250.8" stroke="#1E293B" stroke-opacity="0.4" stroke-width="0.9" /><polygon points="504.0,180.3 522.7,191.1 504.0,201.9 485.3,191.1" fill="#0C121E" stroke="#1E293B" stroke-width="0.8" /></g><g><polygon points="404.3,176.2 423.0,187.0 423.0,266.4 404.3,255.6" fill="#080D16" stroke="#121A28" stroke-width="0.75" /><polygon points="423.0,187.0 441.7,176.2 441.7,255.6 423.0,266.4" fill="#04060B" stroke="#121A28" stroke-width="0.75" /><line x1="423.0" y1="187.0" x2="423.0" y2="266.4" stroke="#60A5FA" stroke-opacity="0.72" stroke-width="0.9" /><polygon points="423.0,165.4 441.7,176.2 423.0,187.0 404.3,176.2" fill="#131D30" stroke="#60A5FA" stroke-width="1.1" /><polyline points="404.3,176.2 423.0,165.4 441.7,176.2" fill="none" stroke="#60A5FA" stroke-width="1.25" stroke-opacity="0.9" /></g><g><polygon points="458.3,173.6 477.0,184.4 477.0,266.4 458.3,255.6" fill="#080D16" stroke="#121A28" stroke-width="0.75" /><polygon points="477.0,184.4 495.7,173.6 495.7,255.6 477.0,266.4" fill="#04060B" stroke="#121A28" stroke-width="0.75" /><line x1="477.0" y1="184.4" x2="477.0" y2="266.4" stroke="#2DD4BF" stroke-opacity="0.72" stroke-width="0.9" /><polygon points="477.0,162.8 495.7,173.6 477.0,184.4 458.3,173.6" fill="#131D30" stroke="#2DD4BF" stroke-width="1.1" /><polyline points="458.3,173.6 477.0,162.8 495.7,173.6" fill="none" stroke="#2DD4BF" stroke-width="1.25" stroke-opacity="0.9" /></g><g><polygon points="431.3,225.0 450.0,235.8 450.0,282.0 431.3,271.2" fill="#080D16" stroke="#121A28" stroke-width="0.75" /><polygon points="450.0,235.8 468.7,225.0 468.7,271.2 450.0,282.0" fill="#04060B" stroke="#121A28" stroke-width="0.75" /><line x1="450.0" y1="235.8" x2="450.0" y2="282.0" stroke="#1E293B" stroke-opacity="0.4" stroke-width="0.9" /><polygon points="450.0,214.2 468.7,225.0 450.0,235.8 431.3,225.0" fill="#0C121E" stroke="#1E293B" stroke-width="0.8" /></g>
+    <polyline points="423.0,143.5 397.0,98 194,98" fill="none" stroke="#1E293B" stroke-width="1" /><circle cx="423.0" cy="143.5" r="2.3" fill="#60A5FA" /><text x="186" y="96" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#E2E8F0">mini-kv-store</text><text x="186" y="110" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#64748B">Java</text><polyline points="423.0,176.2 397.0,158 194,158" fill="none" stroke="#1E293B" stroke-width="1" /><circle cx="423.0" cy="176.2" r="2.3" fill="#60A5FA" /><text x="186" y="156" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#E2E8F0">java-rate-limiter</text><text x="186" y="170" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#64748B">Java</text><polyline points="477.0,144.3 503.0,98 706,98" fill="none" stroke="#1E293B" stroke-width="1" /><circle cx="477.0" cy="144.3" r="2.3" fill="#60A5FA" /><text x="714" y="96" text-anchor="start" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#E2E8F0">log-sentinel</text><text x="714" y="110" text-anchor="start" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#64748B">Java</text><polyline points="477.0,173.6 503.0,158 706,158" fill="none" stroke="#1E293B" stroke-width="1" /><circle cx="477.0" cy="173.6" r="2.3" fill="#2DD4BF" /><text x="714" y="156" text-anchor="start" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#E2E8F0">chronogit</text><text x="714" y="170" text-anchor="start" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#64748B">Python</text>
+
+    <!-- Subtle Slow Moonlight Sweep Across Skyline -->
+    <g transform="skewX(-18)">
+      <rect x="0" y="45" width="220" height="225" fill="url(#moonSweepGrad)" class="moon-sweep" />
+    </g>
+
+    <!-- Bottom Ink Gradient & Telemetry -->
+    <rect x="0" y="242" width="900" height="62" fill="url(#inkPool)" />
+    <text x="24" y="270" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#94A3B8">Java 34.7%  ·  Python 26.5%  ·  HTML 20.5%  ·  CSS 9.2%</text>
+    <text x="876" y="270" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#475569">@SudhanshuSharma1506 · latest push 2026-12-15</text>
+    <rect x="24" y="280" width="852" height="3.5" rx="1.75" ry="1.75" fill="#111827" />
+    <g clip-path="url(#barClip)">
+      <rect x="24.0" y="280" width="325.2" height="3.5" fill="#60A5FA" /><rect x="349.2" y="280" width="248.4" height="3.5" fill="#2DD4BF" /><rect x="597.6" y="280" width="192.1" height="3.5" fill="#818CF8" /><rect x="789.8" y="280" width="86.2" height="3.5" fill="#38BDF8" />
+    </g>
+
+    <rect x="0.5" y="0.5" width="899" height="303" rx="10" ry="10" fill="none" stroke="#1E293B" stroke-width="1" />
+  </g>
+</svg>
