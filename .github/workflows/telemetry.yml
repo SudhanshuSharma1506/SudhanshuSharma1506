@@ -1,0 +1,44 @@
+name: Update Spider-Verse Telemetry
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - "scripts/update_telemetry.py"
+      - ".github/workflows/telemetry.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-telemetry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Generate live telemetry SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: python scripts/update_telemetry.py
+
+      - name: Commit updated telemetry SVG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet assets/spiderman-telemetry.svg; then
+            git add assets/spiderman-telemetry.svg
+            git commit -m "chore: refresh live Spider-Verse GitHub telemetry"
+            git push
+          else
+            echo "Telemetry SVG is already up to date."
+          fi

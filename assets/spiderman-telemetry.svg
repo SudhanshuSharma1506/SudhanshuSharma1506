@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" role="img" aria-label="GitHub Live Telemetry HUD">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050611" />
+      <stop offset="55%" stop-color="#0e0920" />
+      <stop offset="100%" stop-color="#17071a" />
+    </linearGradient>
+    <pattern id="halftone" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#ff1e56" fill-opacity="0.1" />
+      <circle cx="12" cy="12" r="0.9" fill="#00f0ff" fill-opacity="0.09" />
+    </pattern>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#00f0ff" stroke-width="0.5" stroke-opacity="0.06" />
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="frameClip">
+      <rect x="0" y="0" width="900" height="250" rx="14" ry="14" />
+    </clipPath>
+    <clipPath id="barClip">
+      <rect x="28" y="156" width="844" height="10" rx="5" ry="5" />
+    </clipPath>
+  </defs>
+
+  <style>
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.45; }
+      50%      { opacity: 1; }
+    }
+    .live-dot { animation: pulseDot 2s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#frameClip)">
+    <rect width="900" height="250" fill="url(#bg)" />
+    <rect width="900" height="250" fill="url(#grid)" />
+    <rect width="900" height="250" fill="url(#halftone)" />
+
+    <circle cx="34" cy="30" r="4" fill="#4ade80" class="live-dot" filter="url(#glow)" />
+    <text x="48" y="34" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#00f0ff" letter-spacing="1.4">GITHUB TELEMETRY // @SUDHANSHUSHARMA1506</text>
+    <text x="872" y="34" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#94a3b8">LIVE GITHUB API • 2026-12-15 04:37 UTC</text>
+    <line x1="28" y1="46" x2="872" y2="46" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1" />
+
+    <g transform="translate(28, 62)"><rect width="202" height="68" rx="8" fill="#0a0e21" stroke="#1e293b" stroke-width="1.1" /><path d="M 0,14 L 0,8 Q 0,0 8,0 L 22,0" fill="none" stroke="#00f0ff" stroke-width="2" /><text x="14" y="24" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8" letter-spacing="1">PUBLIC REPOS</text><text x="14" y="52" font-family="'Segoe UI', system-ui, sans-serif" font-size="25" font-weight="800" fill="#00f0ff">21</text></g><g transform="translate(242, 62)"><rect width="202" height="68" rx="8" fill="#0a0e21" stroke="#1e293b" stroke-width="1.1" /><path d="M 0,14 L 0,8 Q 0,0 8,0 L 22,0" fill="none" stroke="#ff1e56" stroke-width="2" /><text x="14" y="24" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8" letter-spacing="1">PRIMARY STACK</text><text x="14" y="52" font-family="'Segoe UI', system-ui, sans-serif" font-size="25" font-weight="800" fill="#ff1e56">JAVA</text></g><g transform="translate(456, 62)"><rect width="202" height="68" rx="8" fill="#0a0e21" stroke="#1e293b" stroke-width="1.1" /><path d="M 0,14 L 0,8 Q 0,0 8,0 L 22,0" fill="none" stroke="#ffbe0b" stroke-width="2" /><text x="14" y="24" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8" letter-spacing="1">LATEST PUSH</text><text x="14" y="52" font-family="'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="800" fill="#ffbe0b">2026-12-06</text></g><g transform="translate(670, 62)"><rect width="202" height="68" rx="8" fill="#0a0e21" stroke="#1e293b" stroke-width="1.1" /><path d="M 0,14 L 0,8 Q 0,0 8,0 L 22,0" fill="none" stroke="#4ade80" stroke-width="2" /><text x="14" y="24" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8" letter-spacing="1">FOLLOWERS</text><text x="14" y="52" font-family="'Segoe UI', system-ui, sans-serif" font-size="25" font-weight="800" fill="#4ade80">3</text></g>
+
+    <text x="28" y="148" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#94a3b8" letter-spacing="1.1">CODEBASE LANGUAGE TELEMETRY (BY BYTES)</text>
+    <rect x="28" y="156" width="844" height="10" rx="5" ry="5" fill="#0a0e21" />
+    <g clip-path="url(#barClip)">
+      <rect x="28.00" y="156" width="292.90" height="10" fill="#ff1e56" /><rect x="320.90" y="156" width="223.40" height="10" fill="#00f0ff" /><rect x="544.30" y="156" width="172.80" height="10" fill="#c77dff" /><rect x="717.10" y="156" width="77.84" height="10" fill="#4ade80" /><rect x="794.94" y="156" width="77.06" height="10" fill="#ffbe0b" />
+    </g>
+
+    <g transform="translate(28, 182)"><circle cx="5" cy="-3.5" r="4" fill="#ff1e56" /><text x="15" y="0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#e2e8f0">Java <tspan fill="#94a3b8">34.7%</tspan></text></g><g transform="translate(196, 182)"><circle cx="5" cy="-3.5" r="4" fill="#00f0ff" /><text x="15" y="0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#e2e8f0">Python <tspan fill="#94a3b8">26.5%</tspan></text></g><g transform="translate(364, 182)"><circle cx="5" cy="-3.5" r="4" fill="#c77dff" /><text x="15" y="0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#e2e8f0">HTML <tspan fill="#94a3b8">20.5%</tspan></text></g><g transform="translate(532, 182)"><circle cx="5" cy="-3.5" r="4" fill="#4ade80" /><text x="15" y="0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#e2e8f0">CSS <tspan fill="#94a3b8">9.2%</tspan></text></g><g transform="translate(700, 182)"><circle cx="5" cy="-3.5" r="4" fill="#ffbe0b" /><text x="15" y="0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#e2e8f0">JavaScript <tspan fill="#94a3b8">8.3%</tspan></text></g>
+    <g transform="translate(28, 202)"><rect width="202" height="30" rx="6" fill="#0a0e21" stroke="#1e293b" stroke-width="1" /><circle cx="13" cy="15" r="3.5" fill="#00f0ff" /><text x="23" y="18.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#f8fafc">chronogit</text><text x="192" y="18.5" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#ffbe0b">★ 0</text></g><g transform="translate(242, 202)"><rect width="202" height="30" rx="6" fill="#0a0e21" stroke="#1e293b" stroke-width="1" /><circle cx="13" cy="15" r="3.5" fill="#ff1e56" /><text x="23" y="18.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#f8fafc">mini-kv-store</text><text x="192" y="18.5" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#ffbe0b">★ 0</text></g><g transform="translate(456, 202)"><rect width="202" height="30" rx="6" fill="#0a0e21" stroke="#1e293b" stroke-width="1" /><circle cx="13" cy="15" r="3.5" fill="#ff1e56" /><text x="23" y="18.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#f8fafc">java-rate-limiter</text><text x="192" y="18.5" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#ffbe0b">★ 0</text></g><g transform="translate(670, 202)"><rect width="202" height="30" rx="6" fill="#0a0e21" stroke="#1e293b" stroke-width="1" /><circle cx="13" cy="15" r="3.5" fill="#ff1e56" /><text x="23" y="18.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#f8fafc">log-sentinel</text><text x="192" y="18.5" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#ffbe0b">★ 0</text></g>
+
+    <rect x="1" y="1" width="898" height="248" rx="14" ry="14" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.2" />
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" width="440" height="210" role="img" aria-label="ChronoGit — 2.5D Isometric Git City">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050611" />
+      <stop offset="55%" stop-color="#0e0920" />
+      <stop offset="100%" stop-color="#17071a" />
+    </linearGradient>
+    <linearGradient id="towerCyan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.25" />
+    </linearGradient>
+    <linearGradient id="towerRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff1e56" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#881337" stop-opacity="0.25" />
+    </linearGradient>
+    <pattern id="halftone" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="0.9" fill="#ff1e56" fill-opacity="0.11" />
+      <circle cx="10" cy="10" r="0.8" fill="#00f0ff" fill-opacity="0.1" />
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="clip">
+      <rect width="440" height="210" rx="12" ry="12" />
+    </clipPath>
+  </defs>
+
+  <style>
+    @keyframes beam {
+      0%, 100% { opacity: 0.35; }
+      50%      { opacity: 1; }
+    }
+    .pulse { animation: beam 2.4s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#clip)">
+    <rect width="440" height="210" fill="url(#bg)" />
+    <rect width="440" height="210" fill="url(#halftone)" />
+
+    <!-- Corner brackets -->
+    <path d="M 1,24 L 1,10 Q 1,1 10,1 L 28,1" fill="none" stroke="#00f0ff" stroke-width="2" />
+    <path d="M 412,209 L 430,209 Q 439,209 439,200 L 439,182" fill="none" stroke="#ff1e56" stroke-width="2" />
+
+    <!-- Header bar -->
+    <circle cx="22" cy="24" r="3.5" fill="#00f0ff" filter="url(#glow)" />
+    <text x="34" y="28" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#00f0ff" letter-spacing="1.1">SYSTEM // 01</text>
+    <rect x="330" y="14" width="90" height="20" rx="4" fill="#00f0ff" fill-opacity="0.13" stroke="#00f0ff" stroke-opacity="0.45" stroke-width="0.9" />
+    <text x="375" y="28" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" font-weight="700" fill="#67e8f9">PYTHON 3.11+</text>
+
+    <!-- Title & Subtitle -->
+    <text x="20" y="58" font-family="'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="800" fill="#f8fafc">ChronoGit</text>
+    <text x="20" y="77" font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5" fill="#94a3b8">2.5D Isometric Code City &amp; Time-Travel Studio</text>
+
+    <!-- Mini 2.5D Isometric City Graphic -->
+    <g transform="translate(278, 52)">
+      <ellipse cx="72" cy="84" rx="64" ry="16" fill="#00f0ff" fill-opacity="0.06" stroke="#00f0ff" stroke-opacity="0.25" stroke-width="1" />
+      <!-- Towers -->
+      <rect x="26" y="42" width="16" height="40" rx="2" fill="url(#towerCyan)" stroke="#00f0ff" stroke-width="0.8" />
+      <rect x="47" y="22" width="20" height="60" rx="2" fill="url(#towerRed)" stroke="#ff1e56" stroke-width="0.9" />
+      <rect x="72" y="32" width="18" height="50" rx="2" fill="url(#towerCyan)" stroke="#00f0ff" stroke-width="0.8" />
+      <rect x="95" y="48" width="16" height="34" rx="2" fill="url(#towerRed)" stroke="#ff1e56" stroke-width="0.8" />
+      <!-- Contributor orbit & energy beam -->
+      <circle cx="57" cy="4" r="3" fill="#ffbe0b" filter="url(#glow)" />
+      <line x1="57" y1="7" x2="57" y2="22" stroke="#ffbe0b" stroke-width="1.4" stroke-dasharray="3 2" class="pulse" />
+      <path d="M 34,42 Q 57,18 81,32" fill="none" stroke="#00f0ff" stroke-width="1.1" stroke-opacity="0.7" class="pulse" />
+    </g>
+
+    <!-- Highlights -->
+    <g font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#cbd5e1">
+      <text x="20" y="106"><tspan fill="#ff1e56">&gt;</tspan> Squarified treemap districts</text>
+      <text x="20" y="124"><tspan fill="#00f0ff">&gt;</tspan> Commit-by-commit playback</text>
+      <text x="20" y="142"><tspan fill="#ffbe0b">&gt;</tspan> Co-change skybridges &amp; hotspots</text>
+    </g>
+
+    <!-- Footer Chips -->
+    <line x1="20" y1="164" x2="420" y2="164" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1" />
+    <g transform="translate(20, 174)" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" font-weight="700">
+      <rect width="78" height="20" rx="4" fill="#0a0e21" stroke="#1e293b" />
+      <text x="39" y="13.5" text-anchor="middle" fill="#67e8f9">ZERO DEPS</text>
+
+      <rect x="86" width="84" height="20" rx="4" fill="#0a0e21" stroke="#1e293b" />
+      <text x="128" y="13.5" text-anchor="middle" fill="#ff8fa3">HTML5 CANVAS</text>
+
+      <rect x="178" width="84" height="20" rx="4" fill="#0a0e21" stroke="#1e293b" />
+      <text x="220" y="13.5" text-anchor="middle" fill="#fde047">SINGLE EXPORT</text>
+
+      <text x="400" y="13.5" text-anchor="end" fill="#00f0ff">OPEN REPO -&gt;</text>
+    </g>
+
+    <rect x="1" y="1" width="438" height="208" rx="12" ry="12" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.2" />
+  </g>
+</svg>
