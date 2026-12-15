@@ -1,4 +1,4 @@
-name: Update Recent Activity
+name: Update Chimera Shadow Garden
 
 on:
   schedule:
@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 jobs:
-  update-readme:
+  update-profile:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout profile repository
@@ -25,20 +25,20 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Refresh README activity block
+      - name: Refresh Chimera Shadow Garden and README activity
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: python scripts/update_readme.py
 
-      - name: Commit updated README
+      - name: Commit updated profile artifacts
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet README.md; then
-            git add README.md
-            git commit -m "chore: update man-page activity log"
+          if ! git diff --quiet README.md assets/shadow-garden.svg; then
+            git add README.md assets/shadow-garden.svg
+            git commit -m "chore: update Chimera Shadow Garden telemetry"
             git push
           else
-            echo "README.md is already up to date."
+            echo "Profile artifacts are already up to date."
           fi
