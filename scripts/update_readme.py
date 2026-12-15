@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Generate a dark-ink isometric repository skyline SVG and update the
-RECENT ACTIVITY block in README.md from GitHub API telemetry.
+"""Generate a dark-moon / ink-skyline repository SVG with subtle CSS
+animations and real astronomical lunar-phase calculation, and update the
+RECENT ACTIVITY block in README.md.
 """
 
 from __future__ import annotations
@@ -34,6 +35,34 @@ LANG_ACCENTS = {
     "CSS": "#38BDF8",
     "TypeScript": "#60A5FA",
 }
+
+
+def compute_lunar_phase(now: datetime | None = None) -> tuple[float, int, str]:
+    """Return (phase_0_to_1, illumination_percent, phase_label) for UTC now."""
+    now = now or datetime.now(timezone.utc)
+    ref_new_moon = datetime(2000, 1, 6, 18, 14, tzinfo=timezone.utc)
+    synodic_days = 29.53058867
+    elapsed_days = (now - ref_new_moon).total_seconds() / 86400.0
+    phase = (elapsed_days % synodic_days) / synodic_days
+    illum = int(round(((1.0 - math.cos(2.0 * math.pi * phase)) / 2.0) * 100.0))
+
+    if phase < 0.04 or phase >= 0.96:
+        label = "NEW MOON"
+    elif phase < 0.22:
+        label = "WAXING CRESCENT"
+    elif phase < 0.28:
+        label = "FIRST QUARTER"
+    elif phase < 0.46:
+        label = "WAXING GIBBOUS"
+    elif phase < 0.54:
+        label = "FULL MOON"
+    elif phase < 0.72:
+        label = "WANING GIBBOUS"
+    elif phase < 0.78:
+        label = "LAST QUARTER"
+    else:
+        label = "WANING CRESCENT"
+    return phase, illum, label
 
 
 def fetch_json(url: str, token: str | None) -> dict | list:
@@ -221,9 +250,9 @@ def render_monolith(
     b11 = iso_project(gx + w, gy + d, 0, ox, oy)
     b01 = iso_project(gx, gy + d, 0, ox, oy)
 
-    top_fill = "#162033" if highlight else "#0E1420"
-    left_fill = "#090E18"
-    right_fill = "#04070D"
+    top_fill = "#131D30" if highlight else "#0C121E"
+    left_fill = "#080D16"
+    right_fill = "#04060B"
     stroke_col = accent if highlight else "#1E293B"
     stroke_w = "1.1" if highlight else "0.8"
 
@@ -233,20 +262,20 @@ def render_monolith(
 
     spine = (
         f'<line x1="{p11[0]:.1f}" y1="{p11[1]:.1f}" x2="{b11[0]:.1f}" y2="{b11[1]:.1f}" '
-        f'stroke="{accent if highlight else "#1E293B"}" stroke-opacity="{"0.7" if highlight else "0.4"}" stroke-width="0.9" />'
+        f'stroke="{accent if highlight else "#1E293B"}" stroke-opacity="{"0.72" if highlight else "0.4"}" stroke-width="0.9" />'
     )
 
     roof_edge = ""
     if highlight:
         roof_edge = (
             f'<polyline points="{p01[0]:.1f},{p01[1]:.1f} {p00[0]:.1f},{p00[1]:.1f} {p10[0]:.1f},{p10[1]:.1f}" '
-            f'fill="none" stroke="{accent}" stroke-width="1.25" stroke-opacity="0.88" />'
+            f'fill="none" stroke="{accent}" stroke-width="1.25" stroke-opacity="0.9" />'
         )
 
     svg = (
         f"<g>"
-        f'<polygon points="{left_pts}" fill="{left_fill}" stroke="#141C2B" stroke-width="0.75" />'
-        f'<polygon points="{right_pts}" fill="{right_fill}" stroke="#141C2B" stroke-width="0.75" />'
+        f'<polygon points="{left_pts}" fill="{left_fill}" stroke="#121A28" stroke-width="0.75" />'
+        f'<polygon points="{right_pts}" fill="{right_fill}" stroke="#121A28" stroke-width="0.75" />'
         f"{spine}"
         f'<polygon points="{top_pts}" fill="{top_fill}" stroke="{stroke_col}" stroke-width="{stroke_w}" />'
         f"{roof_edge}"
@@ -256,7 +285,44 @@ def render_monolith(
     return svg, roof_center
 
 
+def render_dark_moon(cx: float, cy: float, r: float, phase: float) -> str:
+    """Render a moody dark-moon eclipse whose crescent side follows the real lunar phase."""
+    # Offset the occulting shadow disc horizontally based on phase
+    # Waxing (0 < phase < 0.5): lit limb on right; Waning (>= 0.5): lit limb on left
+    if phase <= 0.5:
+        # 0 -> tiny eclipse rim; 0.5 -> broader dim slate crescent
+        shift = -(8.0 + (phase / 0.5) * 42.0)
+    else:
+        shift = 8.0 + ((1.0 - phase) / 0.5) * 42.0
+
+    # Limb arc side for outer highlight
+    limb_x1, limb_y1 = cx, cy - r
+    limb_x2, limb_y2 = cx, cy + r
+    sweep = 1 if phase <= 0.5 else 0
+
+    return f"""
+    <!-- Dark Moon Eclipse & Breathing Corona -->
+    <g>
+      <circle cx="{cx}" cy="{cy}" r="{r + 44}" fill="url(#moonCorona)" class="corona-breathe" />
+      <circle cx="{cx}" cy="{cy}" r="{r + 6}" fill="none" stroke="#93C5FD" stroke-opacity="0.22" stroke-width="1.2" filter="url(#softGlow)" class="corona-breathe" />
+
+      <!-- Dim slate lunar body clipped, then occulted by pitch-dark umbra -->
+      <circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#moonSurface)" stroke="#1E293B" stroke-width="0.9" />
+      <g clip-path="url(#moonClip)">
+        <!-- Subtle lunar mare shading -->
+        <circle cx="{cx - 18}" cy="{cy - 14}" r="22" fill="#0B1220" opacity="0.55" />
+        <circle cx="{cx + 22}" cy="{cy + 16}" r="18" fill="#0B1220" opacity="0.45" />
+        <circle cx="{cx + 8}" cy="{cy - 24}" r="12" fill="#0B1220" opacity="0.4" />
+        <!-- Occulting dark shadow -->
+        <circle cx="{cx + shift:.1f}" cy="{cy - 2}" r="{r + 1.5}" fill="#04060B" />
+      </g>
+      <!-- Razor-thin eclipse limb highlight -->
+      <path d="M {limb_x1},{limb_y1} A {r},{r} 0 0,{sweep} {limb_x2},{limb_y2}" fill="none" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="1.3" filter="url(#softGlow)" />
+    </g>"""
+
+
 def render_ink_skyline_svg(data: dict) -> str:
+    phase, illum, phase_label = compute_lunar_phase()
     repos = data["skyline_repos"][:9]
     grid_slots = [
         (0.0, 0.0), (1.3, 0.0), (2.6, 0.0),
@@ -270,7 +336,7 @@ def render_ink_skyline_svg(data: dict) -> str:
         slot_idx = slot_order[idx]
         gx, gy = grid_slots[slot_idx]
         norm = math.log1p(repo["size"]) / math.log1p(max_size)
-        height = (56.0 + norm * 58.0) if idx < 4 else (28.0 + norm * 46.0)
+        height = (52.0 + norm * 54.0) if idx < 4 else (26.0 + norm * 42.0)
         placed.append({
             "gx": gx,
             "gy": gy,
@@ -281,18 +347,8 @@ def render_ink_skyline_svg(data: dict) -> str:
         })
 
     placed.sort(key=lambda b: (b["gx"] + b["gy"], b["gx"]))
-    ox, oy = 450.0, 174.0
-
-    # Faint geometric compass spokes behind the obsidian monoliths
-    spokes = []
-    cx, cy = 450.0, 168.0
-    for i in range(8):
-        angle = (math.pi / 4.0) * i
-        x2 = cx + math.cos(angle) * 124.0
-        y2 = cy + math.sin(angle) * 62.0
-        spokes.append(
-            f'<line x1="{cx}" y1="{cy}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#1E293B" stroke-width="0.8" stroke-opacity="0.5" />'
-        )
+    ox, oy = 450.0, 182.0
+    moon_cx, moon_cy, moon_r = 450.0, 134.0, 74.0
 
     prisms = []
     callouts_data = []
@@ -343,20 +399,46 @@ def render_ink_skyline_svg(data: dict) -> str:
         lang_labels.append(f"{lang} {pct:.1f}%")
 
     lang_summary = "  ·  ".join(lang_labels)
+    moon_svg = render_dark_moon(moon_cx, moon_cy, moon_r, phase)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 304" width="900" height="304" role="img" aria-label="Sudhanshu Sharma — Repository Skyline">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 304" width="900" height="304" role="img" aria-label="Sudhanshu Sharma — Dark Moon Repository Skyline">
   <defs>
-    <radialGradient id="abyssGlow" cx="50%" cy="54%" r="54%">
-      <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.26" />
-      <stop offset="48%" stop-color="#312E81" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#05070B" stop-opacity="0" />
+    <radialGradient id="abyssGlow" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.28" />
+      <stop offset="50%" stop-color="#1E1B4B" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#05070C" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="inkPool" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#070A11" stop-opacity="0" />
-      <stop offset="100%" stop-color="#020305" stop-opacity="0.96" />
+    <radialGradient id="moonCorona" cx="50%" cy="50%" r="50%">
+      <stop offset="45%" stop-color="#60A5FA" stop-opacity="0.28" />
+      <stop offset="72%" stop-color="#312E81" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#05070C" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="moonSurface" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="60%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#060913" />
     </linearGradient>
+    <linearGradient id="inkPool" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#060911" stop-opacity="0" />
+      <stop offset="100%" stop-color="#020306" stop-opacity="0.97" />
+    </linearGradient>
+    <linearGradient id="moonSweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0" />
+      <stop offset="50%" stop-color="#93C5FD" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#93C5FD" stop-opacity="0" />
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
     <clipPath id="clip">
       <rect width="900" height="304" rx="10" ry="10" />
+    </clipPath>
+    <clipPath id="moonClip">
+      <circle cx="{moon_cx}" cy="{moon_cy}" r="{moon_r}" />
     </clipPath>
     <clipPath id="barClip">
       <rect x="24" y="280" width="852" height="3.5" rx="1.75" ry="1.75" />
@@ -364,38 +446,85 @@ def render_ink_skyline_svg(data: dict) -> str:
   </defs>
 
   <style>
-    @keyframes ripple {{
-      0%, 100% {{ opacity: 0.25; }}
-      50%      {{ opacity: 0.65; }}
+    @keyframes coronaBreathe {{
+      0%, 100% {{ opacity: 0.45; }}
+      50%      {{ opacity: 0.92; }}
     }}
-    .ink-ripple {{ animation: ripple 5.2s ease-in-out infinite; }}
+    @keyframes orbitSpin {{
+      from {{ transform: rotate(0deg); }}
+      to   {{ transform: rotate(360deg); }}
+    }}
+    @keyframes rippleOut {{
+      0%   {{ transform: scale(0.84); opacity: 0.42; }}
+      100% {{ transform: scale(1.22); opacity: 0; }}
+    }}
+    @keyframes mistFloat {{
+      0%   {{ transform: translateY(8px); opacity: 0; }}
+      40%  {{ opacity: 0.45; }}
+      100% {{ transform: translateY(-14px); opacity: 0; }}
+    }}
+    @keyframes sweepMoon {{
+      0%   {{ transform: translateX(-320px); }}
+      100% {{ transform: translateX(980px); }}
+    }}
+    .corona-breathe {{ animation: coronaBreathe 7.5s ease-in-out infinite; }}
+    .orbit-spin {{ transform-origin: 0px 0px; animation: orbitSpin 38s linear infinite; }}
+    .ripple-a {{ transform-origin: 450px 218px; animation: rippleOut 8.5s ease-out infinite; }}
+    .ripple-b {{ transform-origin: 450px 218px; animation: rippleOut 8.5s ease-out 4.25s infinite; }}
+    .mist-1 {{ animation: mistFloat 10s ease-in-out infinite; }}
+    .mist-2 {{ animation: mistFloat 12s ease-in-out 3.5s infinite; }}
+    .mist-3 {{ animation: mistFloat 11s ease-in-out 6.5s infinite; }}
+    .moon-sweep {{ animation: sweepMoon 14s ease-in-out infinite; }}
   </style>
 
   <g clip-path="url(#clip)">
     <rect width="900" height="304" fill="#05070C" />
     <rect width="900" height="304" fill="url(#abyssGlow)" />
 
+    <!-- Subtle Distant Stars (muted, low-opacity) -->
+    <circle cx="118" cy="74" r="0.9" fill="#93C5FD" opacity="0.35" />
+    <circle cx="248" cy="62" r="0.8" fill="#E2E8F0" opacity="0.25" />
+    <circle cx="662" cy="68" r="0.9" fill="#93C5FD" opacity="0.32" />
+    <circle cx="792" cy="82" r="0.8" fill="#E2E8F0" opacity="0.24" />
+    <circle cx="312" cy="126" r="0.7" fill="#93C5FD" opacity="0.22" />
+    <circle cx="596" cy="118" r="0.7" fill="#93C5FD" opacity="0.22" />
+
     <!-- Header Strip -->
     <text x="24" y="30" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.4" fill="#E2E8F0">SUDHANSHU SHARMA</text>
     <text x="196" y="30" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#64748B">Systems · Concurrency · Security</text>
-    <text x="876" y="30" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#64748B">{data['public_repos']} REPOS  ·  {escape(data['updated_at'])}</text>
+    <text x="876" y="30" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#64748B">{phase_label} ({illum}%)  ·  {data['public_repos']} REPOS</text>
     <line x1="24" y1="44" x2="876" y2="44" stroke="#1E293B" stroke-width="0.9" />
 
-    <!-- Ink Ripple Rings & Subtle Geometric Seal -->
-    <ellipse cx="450" cy="214" rx="176" ry="46" fill="#020307" stroke="#1E293B" stroke-width="1" />
-    <ellipse cx="450" cy="214" rx="134" ry="35" fill="none" stroke="#60A5FA" stroke-opacity="0.24" stroke-width="0.9" class="ink-ripple" />
-    <ellipse cx="450" cy="168" rx="124" ry="62" fill="none" stroke="#1E293B" stroke-width="0.8" stroke-dasharray="4 6" />
-    {"".join(spokes)}
+    <!-- Tilted Lunar Orbital Ring (back half) -->
+    <g transform="translate({moon_cx}, {moon_cy}) rotate(-13) scale(1, 0.25)">
+      <circle cx="0" cy="0" r="142" fill="none" stroke="#334155" stroke-opacity="0.42" stroke-width="2.4" />
+      <g class="orbit-spin">
+        <ellipse cx="142" cy="0" rx="2.3" ry="9.2" fill="#93C5FD" opacity="0.85" />
+      </g>
+    </g>
 
-    <!-- Liquid Ink Shadow Tendrils -->
-    <path d="M 140,252 Q 250,218 355,244 T 560,238 T 775,252 L 775,274 L 140,274 Z" fill="#030408" opacity="0.9" />
-    <path d="M 190,254 Q 315,232 450,248 T 710,254" fill="none" stroke="#60A5FA" stroke-opacity="0.2" stroke-width="1" />
-    <path d="M 270,224 Q 320,192 342,216" fill="none" stroke="#818CF8" stroke-opacity="0.18" stroke-width="1" />
-    <path d="M 630,224 Q 580,192 558,216" fill="none" stroke="#2DD4BF" stroke-opacity="0.18" stroke-width="1" />
+    {moon_svg}
+
+    <!-- Subtle Moonlit Mist Motes -->
+    <circle cx="364" cy="158" r="1.2" fill="#93C5FD" class="mist-1" />
+    <circle cx="534" cy="148" r="1.1" fill="#2DD4BF" class="mist-2" />
+    <circle cx="446" cy="112" r="1.0" fill="#E2E8F0" class="mist-3" />
+
+    <!-- Expanding Dark-Water Ink Ripples -->
+    <ellipse cx="450" cy="218" rx="176" ry="46" fill="#020307" stroke="#1E293B" stroke-width="1" />
+    <ellipse cx="450" cy="218" rx="146" ry="38" fill="none" stroke="#60A5FA" stroke-width="0.9" class="ripple-a" />
+    <ellipse cx="450" cy="218" rx="146" ry="38" fill="none" stroke="#818CF8" stroke-width="0.8" class="ripple-b" />
+
+    <!-- Liquid Ink Horizon Tendrils -->
+    <path d="M 140,254 Q 250,220 355,246 T 560,240 T 775,254 L 775,274 L 140,274 Z" fill="#030408" opacity="0.9" />
+    <path d="M 190,256 Q 315,234 450,250 T 710,256" fill="none" stroke="#60A5FA" stroke-opacity="0.2" stroke-width="1" />
 
     <!-- Isometric Obsidian Monoliths -->
     {"".join(prisms)}
     {"".join(callout_svgs)}
+
+    <!-- Subtle Slow Moonlight Sweep Across Skyline -->
+    <rect x="0" y="45" width="220" height="225" fill="url(#moonSweepGrad)" transform="skewX(-18)" class="moon-sweep" />
 
     <!-- Bottom Ink Gradient & Telemetry -->
     <rect x="0" y="242" width="900" height="62" fill="url(#inkPool)" />
@@ -443,7 +572,7 @@ def update_readme(data: dict) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Update dark-ink skyline SVG and README.")
+    parser = argparse.ArgumentParser(description="Update dark-moon skyline SVG and README.")
     parser.add_argument("--username", default=USERNAME)
     parser.add_argument("--allow-fallback", action="store_true")
     args = parser.parse_args()
