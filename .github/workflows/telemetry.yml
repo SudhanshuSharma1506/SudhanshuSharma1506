@@ -1,4 +1,4 @@
-name: Update Spider-Verse Telemetry
+name: Update Recent Activity
 
 on:
   schedule:
@@ -7,14 +7,14 @@ on:
   push:
     branches: [ main ]
     paths:
-      - "scripts/update_telemetry.py"
+      - "scripts/update_readme.py"
       - ".github/workflows/telemetry.yml"
 
 permissions:
   contents: write
 
 jobs:
-  update-telemetry:
+  update-readme:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout profile repository
@@ -25,20 +25,20 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Generate live telemetry SVG
+      - name: Refresh README activity block
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
-        run: python scripts/update_telemetry.py
+        run: python scripts/update_readme.py
 
-      - name: Commit updated telemetry SVG
+      - name: Commit updated README
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet assets/spiderman-telemetry.svg; then
-            git add assets/spiderman-telemetry.svg
-            git commit -m "chore: refresh live Spider-Verse GitHub telemetry"
+          if ! git diff --quiet README.md; then
+            git add README.md
+            git commit -m "chore: update man-page activity log"
             git push
           else
-            echo "Telemetry SVG is already up to date."
+            echo "README.md is already up to date."
           fi
