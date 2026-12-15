@@ -42,7 +42,7 @@ WORKFLOW       Git internals, GitHub Actions CI, zero-dependency engineering
 ```text
 $ summon --telemetry SudhanshuSharma1506
 systems=21  followers=3  latest_push=2026-12-15
-stack: java=36.6%  html=22.3%  python=20.1%  css=10.5%
+stack: java=34.7%  python=26.5%  html=20.5%  css=9.2%
 
 2026-12-06  create  chronogit              branch
 2026-12-03  create  mini-kv-store          branch
