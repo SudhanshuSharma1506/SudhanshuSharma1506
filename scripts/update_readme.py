@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generate a Megumi Fushiguro (Chimera Shadow Garden) isometric repository
-skyline SVG and update the RECENT ACTIVITY block in README.md.
+"""Generate a dark-ink isometric repository skyline SVG and update the
+RECENT ACTIVITY block in README.md from GitHub API telemetry.
 """
 
 from __future__ import annotations
@@ -21,12 +21,11 @@ from xml.sax.saxutils import escape
 USERNAME = os.environ.get("GITHUB_USERNAME", "SudhanshuSharma1506")
 ROOT = Path(__file__).resolve().parent.parent
 README_PATH = ROOT / "README.md"
-SVG_PATH = ROOT / "assets" / "shadow-garden.svg"
+SVG_PATH = ROOT / "assets" / "ink-skyline.svg"
 
 START_MARKER = "<!-- ACTIVITY:START -->"
 END_MARKER = "<!-- ACTIVITY:END -->"
 
-# Cold moonlit shadow palette (Megumi / Ten Shadows)
 LANG_ACCENTS = {
     "Java": "#60A5FA",
     "Python": "#2DD4BF",
@@ -40,7 +39,7 @@ LANG_ACCENTS = {
 def fetch_json(url: str, token: str | None) -> dict | list:
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "ten-shadows-telemetry-bot",
+        "User-Agent": "sudhanshu-profile-telemetry",
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -202,7 +201,7 @@ def iso_project(gx: float, gy: float, gz: float, ox: float, oy: float, scale: fl
     return sx, sy
 
 
-def render_shadow_monolith(
+def render_monolith(
     gx: float,
     gy: float,
     w: float,
@@ -213,7 +212,6 @@ def render_shadow_monolith(
     ox: float,
     oy: float,
 ) -> tuple[str, tuple[float, float]]:
-    """Render an obsidian-ink isometric monolith emerging from liquid shadow."""
     p00 = iso_project(gx, gy, h, ox, oy)
     p10 = iso_project(gx + w, gy, h, ox, oy)
     p11 = iso_project(gx + w, gy + d, h, ox, oy)
@@ -223,9 +221,9 @@ def render_shadow_monolith(
     b11 = iso_project(gx + w, gy + d, 0, ox, oy)
     b01 = iso_project(gx, gy + d, 0, ox, oy)
 
-    top_fill = "#162032" if highlight else "#0F1521"
-    left_fill = "#0A0F1A"
-    right_fill = "#05080F"
+    top_fill = "#162033" if highlight else "#0E1420"
+    left_fill = "#090E18"
+    right_fill = "#04070D"
     stroke_col = accent if highlight else "#1E293B"
     stroke_w = "1.1" if highlight else "0.8"
 
@@ -233,17 +231,16 @@ def render_shadow_monolith(
     left_pts = f"{p01[0]:.1f},{p01[1]:.1f} {p11[0]:.1f},{p11[1]:.1f} {b11[0]:.1f},{b11[1]:.1f} {b01[0]:.1f},{b01[1]:.1f}"
     right_pts = f"{p11[0]:.1f},{p11[1]:.1f} {p10[0]:.1f},{p10[1]:.1f} {b10[0]:.1f},{b10[1]:.1f} {b11[0]:.1f},{b11[1]:.1f}"
 
-    # Faint cursed-ink vertical spine line along the front corner
     spine = (
         f'<line x1="{p11[0]:.1f}" y1="{p11[1]:.1f}" x2="{b11[0]:.1f}" y2="{b11[1]:.1f}" '
-        f'stroke="{accent if highlight else "#1E293B"}" stroke-opacity="{"0.65" if highlight else "0.4"}" stroke-width="0.9" />'
+        f'stroke="{accent if highlight else "#1E293B"}" stroke-opacity="{"0.7" if highlight else "0.4"}" stroke-width="0.9" />'
     )
 
     roof_edge = ""
     if highlight:
         roof_edge = (
             f'<polyline points="{p01[0]:.1f},{p01[1]:.1f} {p00[0]:.1f},{p00[1]:.1f} {p10[0]:.1f},{p10[1]:.1f}" '
-            f'fill="none" stroke="{accent}" stroke-width="1.25" stroke-opacity="0.85" />'
+            f'fill="none" stroke="{accent}" stroke-width="1.25" stroke-opacity="0.88" />'
         )
 
     svg = (
@@ -259,7 +256,7 @@ def render_shadow_monolith(
     return svg, roof_center
 
 
-def render_shadow_garden_svg(data: dict) -> str:
+def render_ink_skyline_svg(data: dict) -> str:
     repos = data["skyline_repos"][:9]
     grid_slots = [
         (0.0, 0.0), (1.3, 0.0), (2.6, 0.0),
@@ -286,22 +283,22 @@ def render_shadow_garden_svg(data: dict) -> str:
     placed.sort(key=lambda b: (b["gx"] + b["gy"], b["gx"]))
     ox, oy = 450.0, 174.0
 
-    # Ten Shadows sacred-geometry seal etched behind the monoliths (8-fold compass)
-    seal_spokes = []
+    # Faint geometric compass spokes behind the obsidian monoliths
+    spokes = []
     cx, cy = 450.0, 168.0
     for i in range(8):
         angle = (math.pi / 4.0) * i
-        x2 = cx + math.cos(angle) * 116.0
-        y2 = cy + math.sin(angle) * 58.0
-        seal_spokes.append(
-            f'<line x1="{cx}" y1="{cy}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#1E293B" stroke-width="0.8" stroke-opacity="0.55" />'
+        x2 = cx + math.cos(angle) * 124.0
+        y2 = cy + math.sin(angle) * 62.0
+        spokes.append(
+            f'<line x1="{cx}" y1="{cy}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#1E293B" stroke-width="0.8" stroke-opacity="0.5" />'
         )
 
     prisms = []
     callouts_data = []
     for b in placed:
         accent = LANG_ACCENTS.get(b["repo"]["language"], "#60A5FA")
-        svg, roof = render_shadow_monolith(
+        svg, roof = render_monolith(
             b["gx"], b["gy"], 0.9, 0.9, b["height"],
             accent, b["flagship"], ox, oy
         )
@@ -347,15 +344,15 @@ def render_shadow_garden_svg(data: dict) -> str:
 
     lang_summary = "  ·  ".join(lang_labels)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 304" width="900" height="304" role="img" aria-label="Ten Shadows — Chimera Shadow Garden Repository Skyline">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 304" width="900" height="304" role="img" aria-label="Sudhanshu Sharma — Repository Skyline">
   <defs>
-    <radialGradient id="abyssGlow" cx="50%" cy="56%" r="54%">
-      <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.22" />
-      <stop offset="55%" stop-color="#0F172A" stop-opacity="0.12" />
+    <radialGradient id="abyssGlow" cx="50%" cy="54%" r="54%">
+      <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.26" />
+      <stop offset="48%" stop-color="#312E81" stop-opacity="0.14" />
       <stop offset="100%" stop-color="#05070B" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="inkPool" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#080C14" stop-opacity="0" />
+      <stop offset="0%" stop-color="#070A11" stop-opacity="0" />
       <stop offset="100%" stop-color="#020305" stop-opacity="0.96" />
     </linearGradient>
     <clipPath id="clip">
@@ -368,31 +365,33 @@ def render_shadow_garden_svg(data: dict) -> str:
 
   <style>
     @keyframes ripple {{
-      0%, 100% {{ opacity: 0.28; }}
-      50%      {{ opacity: 0.62; }}
+      0%, 100% {{ opacity: 0.25; }}
+      50%      {{ opacity: 0.65; }}
     }}
-    .ink-ripple {{ animation: ripple 5.5s ease-in-out infinite; }}
+    .ink-ripple {{ animation: ripple 5.2s ease-in-out infinite; }}
   </style>
 
   <g clip-path="url(#clip)">
-    <rect width="900" height="304" fill="#06080E" />
+    <rect width="900" height="304" fill="#05070C" />
     <rect width="900" height="304" fill="url(#abyssGlow)" />
 
     <!-- Header Strip -->
     <text x="24" y="30" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.4" fill="#E2E8F0">SUDHANSHU SHARMA</text>
-    <text x="196" y="30" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#64748B">領域展開 · 嵌合暗翳庭</text>
-    <text x="876" y="30" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#64748B">TEN SHADOWS  ·  {data['public_repos']} SYSTEMS  ·  {escape(data['updated_at'])}</text>
+    <text x="196" y="30" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#64748B">Systems · Concurrency · Security</text>
+    <text x="876" y="30" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#64748B">{data['public_repos']} REPOS  ·  {escape(data['updated_at'])}</text>
     <line x1="24" y1="44" x2="876" y2="44" stroke="#1E293B" stroke-width="0.9" />
 
-    <!-- Sacred Shadow Seal & Ink Ripple Rings -->
-    <ellipse cx="450" cy="212" rx="164" ry="44" fill="#030509" stroke="#1E293B" stroke-width="1" />
-    <ellipse cx="450" cy="212" rx="126" ry="34" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="0.9" class="ink-ripple" />
-    <ellipse cx="450" cy="168" rx="116" ry="58" fill="none" stroke="#1E293B" stroke-width="0.8" stroke-dasharray="4 6" />
-    {"".join(seal_spokes)}
+    <!-- Ink Ripple Rings & Subtle Geometric Seal -->
+    <ellipse cx="450" cy="214" rx="176" ry="46" fill="#020307" stroke="#1E293B" stroke-width="1" />
+    <ellipse cx="450" cy="214" rx="134" ry="35" fill="none" stroke="#60A5FA" stroke-opacity="0.24" stroke-width="0.9" class="ink-ripple" />
+    <ellipse cx="450" cy="168" rx="124" ry="62" fill="none" stroke="#1E293B" stroke-width="0.8" stroke-dasharray="4 6" />
+    {"".join(spokes)}
 
-    <!-- Liquid Shadow Waves -->
-    <path d="M 160,248 Q 280,224 380,244 T 580,240 T 760,248 L 760,270 L 160,270 Z" fill="#04060B" opacity="0.85" />
-    <path d="M 210,252 Q 330,236 450,250 T 690,252" fill="none" stroke="#38BDF8" stroke-opacity="0.18" stroke-width="1" />
+    <!-- Liquid Ink Shadow Tendrils -->
+    <path d="M 140,252 Q 250,218 355,244 T 560,238 T 775,252 L 775,274 L 140,274 Z" fill="#030408" opacity="0.9" />
+    <path d="M 190,254 Q 315,232 450,248 T 710,254" fill="none" stroke="#60A5FA" stroke-opacity="0.2" stroke-width="1" />
+    <path d="M 270,224 Q 320,192 342,216" fill="none" stroke="#818CF8" stroke-opacity="0.18" stroke-width="1" />
+    <path d="M 630,224 Q 580,192 558,216" fill="none" stroke="#2DD4BF" stroke-opacity="0.18" stroke-width="1" />
 
     <!-- Isometric Obsidian Monoliths -->
     {"".join(prisms)}
@@ -415,8 +414,8 @@ def render_shadow_garden_svg(data: dict) -> str:
 
 def format_activity_block(data: dict) -> str:
     lines = [
-        f"$ summon --telemetry {data['username']}",
-        f"systems={data['public_repos']}  followers={data['followers']}  latest_push={data['latest_push']}",
+        f"$ gh stats --user {data['username']}",
+        f"repos={data['public_repos']}  followers={data['followers']}  latest_push={data['latest_push']}",
         f"stack: {data['stack_str']}",
         "",
         *data["recent_lines"],
@@ -436,15 +435,15 @@ def update_readme(data: dict) -> None:
         raise RuntimeError("Could not find ACTIVITY markers in README.md")
 
     updated = re.sub(
-        r"Sudhanshu Sharma\s+\d{4}-\d{2}-\d{2}\s+TEN SHADOWS",
-        f"Sudhanshu Sharma                   {data['updated_at']}                   TEN SHADOWS",
+        r"Sudhanshu Sharma\s+\d{4}-\d{2}-\d{2}\s+SUDHANSHU\(1\)",
+        f"Sudhanshu Sharma                   {data['updated_at']}                   SUDHANSHU(1)",
         updated,
     )
     README_PATH.write_text(updated, encoding="utf-8")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Update Chimera Shadow Garden SVG and README.")
+    parser = argparse.ArgumentParser(description="Update dark-ink skyline SVG and README.")
     parser.add_argument("--username", default=USERNAME)
     parser.add_argument("--allow-fallback", action="store_true")
     args = parser.parse_args()
@@ -460,7 +459,7 @@ def main() -> int:
         data = fallback_data(args.username)
 
     SVG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    SVG_PATH.write_text(render_shadow_garden_svg(data), encoding="utf-8")
+    SVG_PATH.write_text(render_ink_skyline_svg(data), encoding="utf-8")
     update_readme(data)
     print(f"Updated {SVG_PATH} and {README_PATH} ({data['source']})")
     return 0

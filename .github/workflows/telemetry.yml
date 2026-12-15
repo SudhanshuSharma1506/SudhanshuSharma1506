@@ -1,4 +1,4 @@
-name: Update Chimera Shadow Garden
+name: Update Skyline & Recent Activity
 
 on:
   schedule:
@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Refresh Chimera Shadow Garden and README activity
+      - name: Refresh skyline SVG and README activity
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
@@ -35,9 +35,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet README.md assets/shadow-garden.svg; then
-            git add README.md assets/shadow-garden.svg
-            git commit -m "chore: update Chimera Shadow Garden telemetry"
+          if ! git diff --quiet README.md assets/ink-skyline.svg; then
+            git add README.md assets/ink-skyline.svg
+            git commit -m "chore: update skyline and activity log"
             git push
           else
             echo "Profile artifacts are already up to date."

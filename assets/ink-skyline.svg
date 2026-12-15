@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 304" width="900" height="304" role="img" aria-label="Sudhanshu Sharma — Repository Skyline">
+  <defs>
+    <radialGradient id="abyssGlow" cx="50%" cy="54%" r="54%">
+      <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.26" />
+      <stop offset="48%" stop-color="#312E81" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#05070B" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="inkPool" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#070A11" stop-opacity="0" />
+      <stop offset="100%" stop-color="#020305" stop-opacity="0.96" />
+    </linearGradient>
+    <clipPath id="clip">
+      <rect width="900" height="304" rx="10" ry="10" />
+    </clipPath>
+    <clipPath id="barClip">
+      <rect x="24" y="280" width="852" height="3.5" rx="1.75" ry="1.75" />
+    </clipPath>
+  </defs>
+
+  <style>
+    @keyframes ripple {
+      0%, 100% { opacity: 0.25; }
+      50%      { opacity: 0.65; }
+    }
+    .ink-ripple { animation: ripple 5.2s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#clip)">
+    <rect width="900" height="304" fill="#05070C" />
+    <rect width="900" height="304" fill="url(#abyssGlow)" />
+
+    <!-- Header Strip -->
+    <text x="24" y="30" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.4" fill="#E2E8F0">SUDHANSHU SHARMA</text>
+    <text x="196" y="30" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#64748B">Systems · Concurrency · Security</text>
+    <text x="876" y="30" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#64748B">21 REPOS  ·  2026-12-15</text>
+    <line x1="24" y1="44" x2="876" y2="44" stroke="#1E293B" stroke-width="0.9" />
+
+    <!-- Ink Ripple Rings & Subtle Geometric Seal -->
+    <ellipse cx="450" cy="214" rx="176" ry="46" fill="#020307" stroke="#1E293B" stroke-width="1" />
+    <ellipse cx="450" cy="214" rx="134" ry="35" fill="none" stroke="#60A5FA" stroke-opacity="0.24" stroke-width="0.9" class="ink-ripple" />
+    <ellipse cx="450" cy="168" rx="124" ry="62" fill="none" stroke="#1E293B" stroke-width="0.8" stroke-dasharray="4 6" />
+    <line x1="450.0" y1="168.0" x2="574.0" y2="168.0" stroke="#1E293B" stroke-width="0.8" stroke-opacity="0.5" /><line x1="450.0" y1="168.0" x2="537.7" y2="211.8" stroke="#1E293B" stroke-width="0.8" stroke-opacity="0.5" /><line x1="450.0" y1="168.0" x2="450.0" y2="230.0" stroke="#1E293B" stroke-width="0.8" stroke-opacity="0.5" /><line x1="450.0" y1="168.0" x2="362.3" y2="211.8" stroke="#1E293B" stroke-width="0.8" stroke-opacity="0.5" /><line x1="450.0" y1="168.0" x2="326.0" y2="168.0" stroke="#1E293B" stroke-width="0.8" stroke-opacity="0.5" /><line x1="450.0" y1="168.0" x2="362.3" y2="124.2" stroke="#1E293B" stroke-width="0.8" stroke-opacity="0.5" /><line x1="450.0" y1="168.0" x2="450.0" y2="106.0" stroke="#1E293B" stroke-width="0.8" stroke-opacity="0.5" /><line x1="450.0" y1="168.0" x2="537.7" y2="124.2" stroke="#1E293B" stroke-width="0.8" stroke-opacity="0.5" />
+
+    <!-- Liquid Ink Shadow Tendrils -->
+    <path d="M 140,252 Q 250,218 355,244 T 560,238 T 775,252 L 775,274 L 140,274 Z" fill="#030408" opacity="0.9" />
+    <path d="M 190,254 Q 315,232 450,248 T 710,254" fill="none" stroke="#60A5FA" stroke-opacity="0.2" stroke-width="1" />
+    <path d="M 270,224 Q 320,192 342,216" fill="none" stroke="#818CF8" stroke-opacity="0.18" stroke-width="1" />
+    <path d="M 630,224 Q 580,192 558,216" fill="none" stroke="#2DD4BF" stroke-opacity="0.18" stroke-width="1" />
+
+    <!-- Isometric Obsidian Monoliths -->
+    <g><polygon points="428.2,118.6 450.0,131.2 450.0,199.2 428.2,186.6" fill="#090E18" stroke="#141C2B" stroke-width="0.75" /><polygon points="450.0,131.2 471.8,118.6 471.8,186.6 450.0,199.2" fill="#04070D" stroke="#141C2B" stroke-width="0.75" /><line x1="450.0" y1="131.2" x2="450.0" y2="199.2" stroke="#1E293B" stroke-opacity="0.4" stroke-width="0.9" /><polygon points="450.0,106.0 471.8,118.6 450.0,131.2 428.2,118.6" fill="#0E1420" stroke="#1E293B" stroke-width="0.8" /></g><g><polygon points="396.7,92.3 418.5,104.9 418.5,217.4 396.7,204.8" fill="#090E18" stroke="#141C2B" stroke-width="0.75" /><polygon points="418.5,104.9 440.3,92.3 440.3,204.8 418.5,217.4" fill="#04070D" stroke="#141C2B" stroke-width="0.75" /><line x1="418.5" y1="104.9" x2="418.5" y2="217.4" stroke="#60A5FA" stroke-opacity="0.7" stroke-width="0.9" /><polygon points="418.5,79.7 440.3,92.3 418.5,104.9 396.7,92.3" fill="#162033" stroke="#60A5FA" stroke-width="1.1" /><polyline points="396.7,92.3 418.5,79.7 440.3,92.3" fill="none" stroke="#60A5FA" stroke-width="1.25" stroke-opacity="0.88" /></g><g><polygon points="459.7,93.4 481.5,106.0 481.5,217.4 459.7,204.8" fill="#090E18" stroke="#141C2B" stroke-width="0.75" /><polygon points="481.5,106.0 503.3,93.4 503.3,204.8 481.5,217.4" fill="#04070D" stroke="#141C2B" stroke-width="0.75" /><line x1="481.5" y1="106.0" x2="481.5" y2="217.4" stroke="#60A5FA" stroke-opacity="0.7" stroke-width="0.9" /><polygon points="481.5,80.8 503.3,93.4 481.5,106.0 459.7,93.4" fill="#162033" stroke="#60A5FA" stroke-width="1.1" /><polyline points="459.7,93.4 481.5,80.8 503.3,93.4" fill="none" stroke="#60A5FA" stroke-width="1.25" stroke-opacity="0.88" /></g><g><polygon points="365.1,158.5 387.0,171.1 387.0,235.6 365.1,223.0" fill="#090E18" stroke="#141C2B" stroke-width="0.75" /><polygon points="387.0,171.1 408.8,158.5 408.8,223.0 387.0,235.6" fill="#04070D" stroke="#141C2B" stroke-width="0.75" /><line x1="387.0" y1="171.1" x2="387.0" y2="235.6" stroke="#1E293B" stroke-opacity="0.4" stroke-width="0.9" /><polygon points="387.0,145.9 408.8,158.5 387.0,171.1 365.1,158.5" fill="#0E1420" stroke="#1E293B" stroke-width="0.8" /></g><g><polygon points="428.2,153.2 450.0,165.8 450.0,235.6 428.2,223.0" fill="#090E18" stroke="#141C2B" stroke-width="0.75" /><polygon points="450.0,165.8 471.8,153.2 471.8,223.0 450.0,235.6" fill="#04070D" stroke="#141C2B" stroke-width="0.75" /><line x1="450.0" y1="165.8" x2="450.0" y2="235.6" stroke="#1E293B" stroke-opacity="0.4" stroke-width="0.9" /><polygon points="450.0,140.6 471.8,153.2 450.0,165.8 428.2,153.2" fill="#0E1420" stroke="#1E293B" stroke-width="0.8" /></g><g><polygon points="491.2,156.3 513.0,168.9 513.0,235.6 491.2,223.0" fill="#090E18" stroke="#141C2B" stroke-width="0.75" /><polygon points="513.0,168.9 534.9,156.3 534.9,223.0 513.0,235.6" fill="#04070D" stroke="#141C2B" stroke-width="0.75" /><line x1="513.0" y1="168.9" x2="513.0" y2="235.6" stroke="#1E293B" stroke-opacity="0.4" stroke-width="0.9" /><polygon points="513.0,143.7 534.9,156.3 513.0,168.9 491.2,156.3" fill="#0E1420" stroke="#1E293B" stroke-width="0.8" /></g><g><polygon points="396.7,130.7 418.5,143.3 418.5,253.8 396.7,241.2" fill="#090E18" stroke="#141C2B" stroke-width="0.75" /><polygon points="418.5,143.3 440.3,130.7 440.3,241.2 418.5,253.8" fill="#04070D" stroke="#141C2B" stroke-width="0.75" /><line x1="418.5" y1="143.3" x2="418.5" y2="253.8" stroke="#60A5FA" stroke-opacity="0.7" stroke-width="0.9" /><polygon points="418.5,118.1 440.3,130.7 418.5,143.3 396.7,130.7" fill="#162033" stroke="#60A5FA" stroke-width="1.1" /><polyline points="396.7,130.7 418.5,118.1 440.3,130.7" fill="none" stroke="#60A5FA" stroke-width="1.25" stroke-opacity="0.88" /></g><g><polygon points="459.7,127.2 481.5,139.8 481.5,253.8 459.7,241.2" fill="#090E18" stroke="#141C2B" stroke-width="0.75" /><polygon points="481.5,139.8 503.3,127.2 503.3,241.2 481.5,253.8" fill="#04070D" stroke="#141C2B" stroke-width="0.75" /><line x1="481.5" y1="139.8" x2="481.5" y2="253.8" stroke="#2DD4BF" stroke-opacity="0.7" stroke-width="0.9" /><polygon points="481.5,114.6 503.3,127.2 481.5,139.8 459.7,127.2" fill="#162033" stroke="#2DD4BF" stroke-width="1.1" /><polyline points="459.7,127.2 481.5,114.6 503.3,127.2" fill="none" stroke="#2DD4BF" stroke-width="1.25" stroke-opacity="0.88" /></g><g><polygon points="428.2,196.7 450.0,209.3 450.0,272.0 428.2,259.4" fill="#090E18" stroke="#141C2B" stroke-width="0.75" /><polygon points="450.0,209.3 471.8,196.7 471.8,259.4 450.0,272.0" fill="#04070D" stroke="#141C2B" stroke-width="0.75" /><line x1="450.0" y1="209.3" x2="450.0" y2="272.0" stroke="#1E293B" stroke-opacity="0.4" stroke-width="0.9" /><polygon points="450.0,184.1 471.8,196.7 450.0,209.3 428.2,196.7" fill="#0E1420" stroke="#1E293B" stroke-width="0.8" /></g>
+    <polyline points="418.5,92.3 392.5,98 194,98" fill="none" stroke="#1E293B" stroke-width="1" /><circle cx="418.5" cy="92.3" r="2.3" fill="#60A5FA" /><text x="186" y="96" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#E2E8F0">mini-kv-store</text><text x="186" y="110" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#64748B">Java</text><polyline points="418.5,130.7 392.5,158 194,158" fill="none" stroke="#1E293B" stroke-width="1" /><circle cx="418.5" cy="130.7" r="2.3" fill="#60A5FA" /><text x="186" y="156" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#E2E8F0">java-rate-limiter</text><text x="186" y="170" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#64748B">Java</text><polyline points="481.5,93.4 507.5,98 706,98" fill="none" stroke="#1E293B" stroke-width="1" /><circle cx="481.5" cy="93.4" r="2.3" fill="#60A5FA" /><text x="714" y="96" text-anchor="start" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#E2E8F0">log-sentinel</text><text x="714" y="110" text-anchor="start" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#64748B">Java</text><polyline points="481.5,127.2 507.5,158 706,158" fill="none" stroke="#1E293B" stroke-width="1" /><circle cx="481.5" cy="127.2" r="2.3" fill="#2DD4BF" /><text x="714" y="156" text-anchor="start" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#E2E8F0">chronogit</text><text x="714" y="170" text-anchor="start" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#64748B">Python</text>
+
+    <!-- Bottom Ink Gradient & Telemetry -->
+    <rect x="0" y="242" width="900" height="62" fill="url(#inkPool)" />
+    <text x="24" y="270" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#94A3B8">Java 34.7%  ·  Python 26.5%  ·  HTML 20.5%  ·  CSS 9.2%</text>
+    <text x="876" y="270" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#475569">@SudhanshuSharma1506 · latest push 2026-12-15</text>
+    <rect x="24" y="280" width="852" height="3.5" rx="1.75" ry="1.75" fill="#111827" />
+    <g clip-path="url(#barClip)">
+      <rect x="24.0" y="280" width="325.2" height="3.5" fill="#60A5FA" /><rect x="349.2" y="280" width="248.4" height="3.5" fill="#2DD4BF" /><rect x="597.6" y="280" width="192.1" height="3.5" fill="#818CF8" /><rect x="789.8" y="280" width="86.2" height="3.5" fill="#38BDF8" />
+    </g>
+
+    <rect x="0.5" y="0.5" width="899" height="303" rx="10" ry="10" fill="none" stroke="#1E293B" stroke-width="1" />
+  </g>
+</svg>
